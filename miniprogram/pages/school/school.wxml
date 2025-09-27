@@ -1,0 +1,82 @@
+<!--pages/school/school.wxml-->
+<view class="page">
+  <!-- 顶部导航 -->
+  <view class="nav">
+    <view class="back" bindtap="navigateBack">
+      <image class="back-icon" src="/images/icons/back.png" mode="aspectFit"></image>
+    </view>
+    <view class="page-title">院校库</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- 搜索区域 -->
+  <view class="search-area">
+    <view class="search-box">
+      <image class="search-icon" src="/images/icons/search.png" mode="aspectFit"></image>
+      <input class="search-input" placeholder="搜索院校名称、地区或类型" bindinput="onSearchInput" value="{{searchKey}}"/>
+    </view>
+  </view>
+
+  <!-- 筛选条件 -->
+  <view class="filter-section">
+    <view class="filter-item">
+      <picker bindchange="onRegionChange" value="{{regionIndex}}" range="{{regions}}">
+        <view class="picker">
+          <text>{{regions[regionIndex]}}</text>
+          <image class="picker-arrow" src="/images/icons/arrow-down.png" mode="aspectFit"></image>
+        </view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{types}}">
+        <view class="picker">
+          <text>{{types[typeIndex]}}</text>
+          <image class="picker-arrow" src="/images/icons/arrow-down.png" mode="aspectFit"></image>
+        </view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <picker bindchange="onSortChange" value="{{sortIndex}}" range="{{sorts}}">
+        <view class="picker">
+          <text>{{sorts[sortIndex]}}</text>
+          <image class="picker-arrow" src="/images/icons/arrow-down.png" mode="aspectFit"></image>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <scroll-view scroll-y class="content">
+    <!-- 院校列表 -->
+    <view class="school-list">
+      <view class="school-card" wx:for="{{schools}}" wx:key="_id" bindtap="viewSchool" data-id="{{item._id}}">
+        <image class="school-image" src="{{item.logo}}" mode="aspectFill"></image>
+        <view class="school-info">
+          <view class="school-name">{{item.name}}</view>
+          <view class="school-tags">
+            <text class="school-tag" wx:if="{{item.location}}">{{item.location}}</text>
+            <text class="school-tag" wx:if="{{item.type}}">{{item.type}}</text>
+            <text class="school-tag" wx:if="{{item.feature}}">{{item.feature}}</text>
+            <block wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">
+              <text class="school-tag">{{tag}}</text>
+            </block>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-status">
+      <view class="loading" wx:if="{{isLoading}}">
+        <view class="loading-icon"></view>
+        <text class="loading-text">加载中...</text>
+      </view>
+      <view class="load-more" wx:elif="{{hasMore}}" bindtap="loadMore">
+        <text>加载更多</text>
+      </view>
+      <view class="no-more" wx:else>
+        <text>没有更多数据了</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

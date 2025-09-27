@@ -1,0 +1,143 @@
+/* pages/score/score.wxss */
+.container {
+  padding: 20rpx;
+  background: #f6f6f6;
+}
+
+/* 筛选和搜索样式 */
+.filter-section {
+  background: #fff;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #eee;
+  border-radius: 8rpx;
+  padding: 15rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 60rpx;
+  font-size: 28rpx;
+}
+
+.search-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-left: 20rpx;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid #f5f5f5;
+  padding-top: 20rpx;
+  margin-top: 10rpx;
+}
+
+.filter-item {
+  padding: 10rpx 20rpx;
+  font-size: 26rpx;
+  color: #666;
+  background: #f5f5f5;
+  border-radius: 20rpx;
+  margin-right: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-item.active {
+  background: #07c160;
+  color: #fff;
+}
+
+/* 分数列表样式 */
+.score-list {
+  margin-bottom: 20rpx;
+}
+
+.score-item {
+  background: #fff;
+  border-radius: 8rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+}
+
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.score-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.score-year {
+  font-size: 24rpx;
+  color: #999;
+  background: #f5f5f5;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.score-content {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20rpx 0;
+}
+
+.score-detail {
+  width: 33.33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.score-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.score-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 20rpx;
+  border-top: 1px solid #f5f5f5;
+}
+
+.score-detail-more {
+  font-size: 26rpx;
+  color: #07c160;
+}
+
+/* 加载更多样式 */
+.load-more, .no-more {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.load-more text {
+  color: #07c160;
+}

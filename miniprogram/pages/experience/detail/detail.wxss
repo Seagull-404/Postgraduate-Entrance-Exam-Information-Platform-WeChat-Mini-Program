@@ -1,0 +1,282 @@
+/* pages/experience/detail/detail.wxss */
+
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 200rpx;
+}
+
+.loading-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 文章头部 */
+.article-header {
+  margin-bottom: 40rpx;
+}
+
+.article-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  line-height: 1.4;
+}
+
+.article-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.author-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.author-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.publish-time {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.article-tags {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.tag {
+  font-size: 24rpx;
+  color: #07c160;
+  background-color: rgba(7, 193, 96, 0.1);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin-right: 16rpx;
+}
+
+/* 文章内容 */
+.article-content {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 40rpx;
+  text-align: justify;
+}
+
+/* 文章操作栏 */
+.article-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx 0;
+  border-top: 1rpx solid #eee;
+  border-bottom: 1rpx solid #eee;
+  margin-bottom: 40rpx;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn image {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 10rpx;
+}
+
+.action-btn text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.like-btn.active text {
+  color: #07c160;
+}
+
+/* 评论区 */
+.comment-section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 30rpx;
+  background-color: #07c160;
+  border-radius: 4rpx;
+}
+
+.comment-list {
+  margin-bottom: 30rpx;
+}
+
+.comment-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.comment-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.comment-info {
+  flex: 1;
+}
+
+.comment-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.comment-time {
+  font-size: 22rpx;
+  color: #999;
+  margin: 4rpx 0 10rpx;
+}
+
+.comment-content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.no-comment {
+  padding: 40rpx 0;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.comment-input-box {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f5f7fa;
+  border-radius: 10rpx;
+}
+
+.comment-input {
+  flex: 1;
+  height: 70rpx;
+  background-color: #fff;
+  border-radius: 35rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+}
+
+.submit-btn {
+  width: 120rpx;
+  height: 70rpx;
+  background-color: #07c160;
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 35rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* 相关经验 */
+.related-section {
+  margin-bottom: 40rpx;
+}
+
+.related-list {
+  background-color: #f5f7fa;
+  border-radius: 10rpx;
+  padding: 20rpx;
+}
+
+.related-item {
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.related-item:last-child {
+  margin-bottom: 0;
+}
+
+.related-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.related-author {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 错误提示 */
+.error-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 200rpx;
+}
+
+.error-view image {
+  width: 150rpx;
+  height: 150rpx;
+  margin-bottom: 30rpx;
+}
+
+.error-view text {
+  font-size: 28rpx;
+  color: #999;
+}

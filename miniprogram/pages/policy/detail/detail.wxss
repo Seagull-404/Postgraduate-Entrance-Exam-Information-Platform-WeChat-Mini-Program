@@ -1,0 +1,309 @@
+.container {
+  padding: 30rpx;
+  background: #f6f6f6;
+}
+
+.policy-detail {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  padding-bottom: 40rpx;
+}
+
+.policy-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.policy-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.policy-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin: 30rpx 0 20rpx;
+}
+
+.attachments {
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.attachment-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1px solid #eee;
+}
+
+.attachment-item:last-child {
+  border-bottom: none;
+}
+
+.attachment-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 20rpx;
+}
+
+.attachment-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.related-schools {
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 8rpx;
+}
+
+.school-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.school-item {
+  width: 33.33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.school-logo {
+  width: 100rpx;
+  height: 100rpx;
+  margin-bottom: 10rpx;
+}
+
+.school-name {
+  font-size: 24rpx;
+  color: #333;
+  text-align: center;
+}
+
+/* 加载状态样式 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid #f3f3f3;
+  border-top: 6rpx solid #07c160;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 错误状态样式 */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.error-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.error-text {
+  color: #666;
+  font-size: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.retry-button {
+  background-color: #07c160;
+  color: white;
+  padding: 16rpx 40rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+/* 政策内容样式 */
+.policy-header {
+  background-color: white;
+  padding: 40rpx 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.policy-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #999;
+  font-size: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.policy-category {
+  display: flex;
+  justify-content: space-between;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.policy-content {
+  background-color: white;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  line-height: 1.6;
+  font-size: 30rpx;
+  color: #333;
+}
+
+/* 附件样式 */
+.attachments {
+  background-color: white;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.attachments-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+  border-left: 8rpx solid #07c160;
+  padding-left: 20rpx;
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.attachment-item:last-child {
+  border-bottom: none;
+}
+
+.attachment-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-right: 20rpx;
+}
+
+.attachment-icon image {
+  width: 100%;
+  height: 100%;
+}
+
+.attachment-info {
+  flex: 1;
+}
+
+.attachment-name {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.attachment-size {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.download-icon {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #07c160;
+  font-size: 40rpx;
+}
+
+/* 底部区域 */
+.policy-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  background-color: white;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.share-button {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  font-size: 24rpx;
+  color: #07c160;
+  padding: 0;
+  line-height: normal;
+  border: none;
+}
+
+.share-button::after {
+  border: none;
+}
+
+.share-button image {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 6rpx;
+}
+
+/* 无数据状态 */
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  color: #999;
+  font-size: 28rpx;
+} 

@@ -1,0 +1,271 @@
+<view class="container">
+  <!-- 顶部信息卡片 -->
+  <view class="school-header">
+    <image class="school-banner" src="{{school.banner || '/images/default-banner.jpg'}}" mode="aspectFill"></image>
+    <view class="header-content">
+      <view class="school-info">
+        <image class="school-logo" src="{{school.logo || '/images/default-logo.png'}}" mode="aspectFit"></image>
+        <view class="school-title">
+          <text class="school-name">{{school.name}}</text>
+          <view class="school-tags">
+            <text class="school-tag" wx:for="{{school.tags}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+        <view class="collect-btn" bindtap="toggleCollect">
+          <image src="{{isCollected ? '/images/star-active.png' : '/images/star.png'}}"></image>
+          <text>{{isCollected ? '已收藏' : '收藏'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 顶部选项卡导航 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'intro' ? 'active' : ''}}" bindtap="switchTab" data-tab="intro">
+      <text>学校简介</text>
+    </view>
+    <view class="tab-item {{currentTab === 'policy' ? 'active' : ''}}" bindtap="switchTab" data-tab="policy">
+      <text>招生政策</text>
+    </view>
+    <view class="tab-item {{currentTab === 'score' ? 'active' : ''}}" bindtap="switchTab" data-tab="score">
+      <text>分数线</text>
+    </view>
+    <view class="tab-item {{currentTab === 'major' ? 'active' : ''}}" bindtap="switchTab" data-tab="major">
+      <text>专业信息</text>
+    </view>
+  </view>
+
+  <!-- 学校简介内容区 -->
+  <view class="tab-content" hidden="{{currentTab !== 'intro'}}">
+    <!-- 学校概况 -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">学校概况</view>
+      </view>
+      <view class="section-body">
+        <view class="intro-text">{{school.introduction || '暂无学校介绍'}}</view>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">基本信息</view>
+      </view>
+      <view class="section-body">
+        <view class="info-list">
+          <view class="info-item">
+            <text class="info-label">学校类型</text>
+            <text class="info-value">{{school.type || '暂无数据'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">所在地区</text>
+            <text class="info-value">{{school.location || '暂无数据'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">创办时间</text>
+            <text class="info-value">{{school.founded || '暂无数据'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">隶属关系</text>
+            <text class="info-value">{{school.affiliation || '暂无数据'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">院校特色</text>
+            <text class="info-value">{{school.features || '暂无特色信息'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 地理位置 -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">地理位置</view>
+      </view>
+      <view class="section-body">
+        <view class="info-list">
+          <view class="info-item">
+            <text class="info-label">详细地址</text>
+            <text class="info-value">{{school.address || '暂无地址信息'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">交通信息</text>
+            <text class="info-value">{{school.transportation || '暂无交通信息'}}</text>
+          </view>
+        </view>
+        <view class="map-container" wx:if="{{school.latitude && school.longitude}}">
+          <map class="school-map" 
+              longitude="{{school.longitude}}" 
+              latitude="{{school.latitude}}" 
+              scale="14" 
+              markers="{{mapMarkers}}">
+          </map>
+        </view>
+      </view>
+    </view>
+
+    <!-- 历年招生数据 -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">历年招生数据</view>
+      </view>
+      <view class="section-body">
+        <view class="chart-header">
+          <text class="chart-title">招生人数统计</text>
+          <text class="chart-subtitle">(近五年)</text>
+        </view>
+        <view class="enrollment-chart">
+          <view class="enrollment-data">
+            <view class="enrollment-item" wx:for="{{school.enrollmentData || []}}" wx:key="year">
+              <view class="enrollment-bar" style="height: {{item.count / 5}}rpx;"></view>
+              <view class="enrollment-info">
+                <view class="enrollment-year">{{item.year}}年</view>
+                <view class="enrollment-count">{{item.count}}人</view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="no-data-tip" wx:if="{{!school.enrollmentData || school.enrollmentData.length === 0}}">
+          暂无招生数据
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">联系方式</view>
+      </view>
+      <view class="section-body">
+        <view class="info-list">
+          <view class="info-item" bindtap="openWebsite">
+            <text class="info-label">官方网站</text>
+            <text class="info-value link">{{school.website || '暂无网站'}}</text>
+          </view>
+          <view class="info-item" bindtap="makePhoneCall">
+            <text class="info-label">招生电话</text>
+            <text class="info-value link">{{school.phone || '暂无电话'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">招生邮箱</text>
+            <text class="info-value">{{school.email || '暂无邮箱'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 招生政策内容区 -->
+  <view class="tab-content" hidden="{{currentTab !== 'policy'}}">
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">士兵计划政策</view>
+      </view>
+      <view class="section-body">
+        <view class="policy-content">{{school.soldierPolicy || '暂无士兵计划政策信息'}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">招生简章</view>
+      </view>
+      <view class="section-body">
+        <view class="policy-list">
+          <view class="policy-item" wx:for="{{school.policies}}" wx:key="id" bindtap="viewPolicy" data-id="{{item.id}}">
+            <view class="policy-info">
+              <view class="policy-title">{{item.title}}</view>
+              <view class="policy-date">{{item.date}}</view>
+            </view>
+            <view class="policy-arrow"></view>
+          </view>
+        </view>
+        <view class="no-data-tip" wx:if="{{!school.policies || school.policies.length === 0}}">
+          暂无招生简章
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分数线内容区 -->
+  <view class="tab-content" hidden="{{currentTab !== 'score'}}">
+    <view class="filter-container">
+      <picker bindchange="onYearChange" value="{{yearIndex}}" range="{{years}}">
+        <view class="year-picker">
+          <text>{{years[yearIndex]}}</text>
+          <image class="picker-arrow" src="/images/arrow-down.png"></image>
+        </view>
+      </picker>
+    </view>
+
+    <view class="score-list">
+      <view class="score-item" wx:for="{{scores}}" wx:key="id">
+        <view class="score-header">
+          <view class="score-major">
+            <text class="major-name">{{item.majorName}}</text>
+            <text class="major-code">{{item.majorCode}}</text>
+          </view>
+        </view>
+        <view class="score-body">
+          <view class="score-group">
+            <view class="score-cell">
+              <text class="score-label">总分</text>
+              <text class="score-value">{{item.totalScore || '--'}}</text>
+            </view>
+            <view class="score-cell">
+              <text class="score-label">政治</text>
+              <text class="score-value">{{item.politicsScore || '--'}}</text>
+            </view>
+            <view class="score-cell">
+              <text class="score-label">英语</text>
+              <text class="score-value">{{item.englishScore || '--'}}</text>
+            </view>
+          </view>
+          <view class="score-group">
+            <view class="score-cell">
+              <text class="score-label">专业课一</text>
+              <text class="score-value">{{item.majorScore1 || '--'}}</text>
+            </view>
+            <view class="score-cell">
+              <text class="score-label">专业课二</text>
+              <text class="score-value">{{item.majorScore2 || '--'}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="score-footer" wx:if="{{item.remarks}}">
+          <text class="score-remarks-label">备注：</text>
+          <text class="score-remarks-content">{{item.remarks}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="no-data-tip" wx:if="{{scores.length === 0}}">
+      暂无该年份分数线数据
+    </view>
+  </view>
+
+  <!-- 专业信息内容区 -->
+  <view class="tab-content" hidden="{{currentTab !== 'major'}}">
+    <view class="major-list">
+      <view class="major-item" wx:for="{{school.majors}}" wx:key="id" bindtap="viewMajor" data-id="{{item.id}}">
+        <view class="major-content">
+          <view class="major-header">
+            <text class="major-name">{{item.name}}</text>
+            <text class="major-code">{{item.code}}</text>
+          </view>
+          <view class="major-info">
+            <text class="major-college">{{item.college || '未知学院'}}</text>
+            <text class="major-degree">{{item.degree || '未知学位'}}</text>
+          </view>
+          <view class="major-desc">{{item.description || '暂无专业介绍'}}</view>
+        </view>
+        <view class="major-arrow"></view>
+      </view>
+    </view>
+
+    <view class="no-data-tip" wx:if="{{!school.majors || school.majors.length === 0}}">
+      暂无专业信息数据
+    </view>
+  </view>
+</view>

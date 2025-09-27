@@ -1,0 +1,33 @@
+/* components/empty/empty.wxss */
+
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-image {
+  width: 240rpx;
+  height: 240rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.empty-button {
+  width: 300rpx;
+  height: 80rpx;
+  font-size: 28rpx;
+  color: #fff;
+  background-color: #07c160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40rpx;
+} 

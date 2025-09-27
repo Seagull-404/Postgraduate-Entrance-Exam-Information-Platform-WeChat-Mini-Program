@@ -1,0 +1,191 @@
+/* pages/admin/user/user.wxss */
+.container {
+  padding: 30rpx;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 头部区域 */
+.header {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 0 40rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 用户列表 */
+.user-list {
+  background-color: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loader {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #f3f3f3;
+  border-top: 6rpx solid #07c160;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+.loader.small {
+  width: 40rpx;
+  height: 40rpx;
+  border-width: 4rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.user-count {
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+  color: #666;
+  background-color: #f9f9f9;
+  border-bottom: 1px solid #eee;
+}
+
+.user-item {
+  display: flex;
+  padding: 30rpx;
+  border-bottom: 1px solid #eee;
+  position: relative;
+}
+
+.user-item:last-child {
+  border-bottom: none;
+}
+
+.user-info {
+  flex: 1;
+  padding-right: 30rpx;
+}
+
+.username {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.user-details text {
+  margin-bottom: 6rpx;
+}
+
+.nickname, .phone {
+  color: #666;
+}
+
+.create-time {
+  color: #999;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+}
+
+.action-btn {
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-size: 26rpx;
+  line-height: 1.5;
+  border-radius: 8rpx;
+  padding: 6rpx 20rpx;
+}
+
+.action-btn::after {
+  display: none;
+}
+
+.delete {
+  color: #fff;
+  background-color: #ff4d4f;
+}
+
+.delete:active {
+  opacity: 0.8;
+}
+
+/* 加载更多 */
+.load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.no-more {
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 提示消息 */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 20rpx 40rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  z-index: 10000;
+  max-width: 80%;
+  text-align: center;
+}

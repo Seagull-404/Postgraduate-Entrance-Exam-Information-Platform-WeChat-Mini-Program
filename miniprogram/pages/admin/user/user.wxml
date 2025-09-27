@@ -1,0 +1,58 @@
+<!--pages/admin/user/user.wxml-->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">用户管理</text>
+    <text class="subtitle">查看和管理已注册用户</text>
+  </view>
+  
+  <!-- 用户列表 -->
+  <view class="user-list">
+    <!-- 加载中状态 -->
+    <view class="loading-container" wx:if="{{loading}}">
+      <view class="loader"></view>
+      <text>加载中...</text>
+    </view>
+    
+    <!-- 空数据状态 -->
+    <view class="empty-container" wx:elif="{{userList.length === 0}}">
+      <image class="empty-icon" src="/images/icon/empty.png" mode="aspectFit"></image>
+      <text>暂无用户数据</text>
+    </view>
+    
+    <!-- 用户数据列表 -->
+    <block wx:else>
+      <view class="user-count">共 {{totalUsers}} 个用户</view>
+      
+      <view class="user-item" wx:for="{{userList}}" wx:key="_id">
+        <view class="user-info">
+          <view class="username">{{item.username}}</view>
+          <view class="user-details">
+            <text class="nickname" wx:if="{{item.nickname}}">昵称: {{item.nickname}}</text>
+            <text class="phone" wx:if="{{item.phone}}">电话: {{item.phone}}</text>
+            <text class="create-time">创建时间: {{item.createTimeFormatted}}</text>
+          </view>
+        </view>
+        <view class="user-actions">
+          <button class="action-btn delete" bindtap="deleteUser" data-index="{{index}}">删除</button>
+        </view>
+      </view>
+      
+      <!-- 加载更多 -->
+      <view class="load-more" wx:if="{{loadingMore}}">
+        <view class="loader small"></view>
+        <text>加载更多...</text>
+      </view>
+      
+      <!-- 没有更多数据 -->
+      <view class="no-more" wx:if="{{noMoreData && userList.length > 0}}">
+        <text>没有更多数据了</text>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 提示消息 -->
+  <view class="toast" wx:if="{{showToast}}">
+    <text>{{toastMessage}}</text>
+  </view>
+</view>

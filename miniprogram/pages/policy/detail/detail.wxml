@@ -1,0 +1,74 @@
+<!-- 政策详情页 -->
+<view class="policy-detail">
+  <!-- 加载中状态 -->
+  <view class="loading-container" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 错误状态 -->
+  <view class="error-container" wx:elif="{{isError}}">
+    <image class="error-icon" src="/images/error-icon.png" mode="aspectFit"></image>
+    <text class="error-text">加载失败，请重试</text>
+    <button class="retry-button" bindtap="retryLoad">重新加载</button>
+  </view>
+  
+  <!-- 内容显示 -->
+  <block wx:elif="{{policy}}">
+    <!-- 标题区域 -->
+    <view class="policy-header">
+      <text class="policy-title">{{policy.title}}</text>
+      <view class="policy-meta">
+        <text class="policy-source" wx:if="{{policy.source}}">来源: {{policy.source}}</text>
+        <text class="policy-time">{{policy.publishTime}}</text>
+      </view>
+      <view class="policy-category">
+        <text>分类: {{policy.category || '未分类'}}</text>
+        <text class="view-count">阅读: {{policy.viewCount || 0}}</text>
+      </view>
+    </view>
+    
+    <!-- 内容区域 -->
+    <view class="policy-content">
+      <rich-text nodes="{{policy.content}}"></rich-text>
+    </view>
+    
+    <!-- 附件区域 -->
+    <view class="attachments" wx:if="{{policy.attachments && policy.attachments.length > 0}}">
+      <view class="attachments-title">相关附件</view>
+      <view class="attachment-list">
+        <view class="attachment-item" 
+              wx:for="{{policy.attachments}}" 
+              wx:key="index"
+              data-url="{{item.url}}"
+              bindtap="downloadAttachment">
+          <view class="attachment-icon">
+            <image src="/images/file-icon.png" mode="aspectFit"></image>
+          </view>
+          <view class="attachment-info">
+            <text class="attachment-name">{{item.name}}</text>
+            <text class="attachment-size">{{item.size || ''}}</text>
+          </view>
+          <view class="download-icon">
+            <text class="cuIcon-download"></text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部区域 -->
+    <view class="policy-footer">
+      <text>发布时间: {{policy.publishTime}}</text>
+      <button class="share-button" open-type="share">
+        <image src="/images/share-icon.png" mode="aspectFit"></image>
+        <text>分享</text>
+      </button>
+    </view>
+  </block>
+  
+  <!-- 无数据状态 -->
+  <view class="empty-container" wx:else>
+    <image class="empty-icon" src="/images/empty-icon.png" mode="aspectFit"></image>
+    <text class="empty-text">暂无政策数据</text>
+  </view>
+</view> 

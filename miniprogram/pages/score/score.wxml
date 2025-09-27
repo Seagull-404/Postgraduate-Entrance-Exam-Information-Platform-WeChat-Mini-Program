@@ -1,0 +1,77 @@
+<!--pages/score/score.wxml-->
+<view class="container">
+  <!-- 搜索和筛选 -->
+  <view class="filter-section">
+    <view class="search-box">
+      <input class="search-input" placeholder="搜索院校或专业" bindinput="onSearchInput" value="{{searchKey}}"/>
+      <image class="search-icon" src="/images/search.png" bindtap="handleSearch"></image>
+    </view>
+    
+    <view class="filter-options">
+      <view class="filter-item {{currentType === 'all' ? 'active' : ''}}" 
+            bindtap="switchType" data-type="all">全部</view>
+      <view class="filter-item {{currentType === 'school' ? 'active' : ''}}" 
+            bindtap="switchType" data-type="school">按院校</view>
+      <view class="filter-item {{currentType === 'major' ? 'active' : ''}}" 
+            bindtap="switchType" data-type="major">按专业</view>
+    </view>
+
+    <view class="filter-options">
+      <view class="filter-item {{currentYear === 'all' ? 'active' : ''}}" 
+            bindtap="switchYear" data-year="all">全部年份</view>
+      <view class="filter-item {{currentYear === '2023' ? 'active' : ''}}" 
+            bindtap="switchYear" data-year="2023">2023年</view>
+      <view class="filter-item {{currentYear === '2022' ? 'active' : ''}}" 
+            bindtap="switchYear" data-year="2022">2022年</view>
+      <view class="filter-item {{currentYear === '2021' ? 'active' : ''}}" 
+            bindtap="switchYear" data-year="2021">2021年</view>
+    </view>
+  </view>
+
+  <!-- 分数列表 -->
+  <view class="score-list">
+    <view class="score-item" wx:for="{{scores}}" wx:key="id">
+      <view class="score-header">
+        <view class="score-title">
+          <text wx:if="{{currentType !== 'major'}}">{{item.schoolName}}</text>
+          <text wx:if="{{currentType !== 'school'}}">{{item.majorName}}</text>
+        </view>
+        <text class="score-year">{{item.year}}年</text>
+      </view>
+      <view class="score-content">
+        <view class="score-detail">
+          <text class="score-label">总分线</text>
+          <text class="score-value">{{item.totalScore}}</text>
+        </view>
+        <view class="score-detail">
+          <text class="score-label">政治</text>
+          <text class="score-value">{{item.politicsScore}}</text>
+        </view>
+        <view class="score-detail">
+          <text class="score-label">英语</text>
+          <text class="score-value">{{item.englishScore}}</text>
+        </view>
+        <view class="score-detail">
+          <text class="score-label">专业课一</text>
+          <text class="score-value">{{item.majorScore1}}</text>
+        </view>
+        <view class="score-detail">
+          <text class="score-label">专业课二</text>
+          <text class="score-value">{{item.majorScore2}}</text>
+        </view>
+      </view>
+      <view class="score-footer">
+        <text class="score-detail-more" bindtap="viewScoreDetail" data-id="{{item.id}}">查看详情</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore}}">
+    <text wx:if="{{isLoading}}">加载中...</text>
+    <text wx:else bindtap="loadMore">加载更多</text>
+  </view>
+  <view class="no-more" wx:else>
+    <text>没有更多了</text>
+  </view>
+</view>

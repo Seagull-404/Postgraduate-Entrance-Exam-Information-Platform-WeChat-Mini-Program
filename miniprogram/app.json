@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/user-login/user-login",
+    "pages/admin-login/admin-login",
+    "pages/register/register",
+    "pages/policy/policy",
+    "pages/policy/detail/detail",
+    "pages/school/school",
+    "pages/school/detail/detail",
+    "pages/score/score",
+    "pages/major/major",
+    "pages/major/detail/detail",
+    "pages/experience/experience",
+    "pages/experience/detail/detail",
+    "pages/experience/publish/publish",
+    "pages/user/user",
+    "pages/user/collection/collection",
+    "pages/admin/login/login",
+    "pages/admin/index/index",
+    "pages/admin/school/school",
+    "pages/admin/major/major",
+    "pages/admin/policy/policy",
+    "pages/admin/user/user",
+    "pages/logs/logs",
+    "pages/search/search"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#07c160",
+    "navigationBarTitleText": "退役士兵考研信息平台",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "/images/tabbar/home.png",
+        "selectedIconPath": "/images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/school/school",
+        "text": "院校",
+        "iconPath": "/images/tabbar/school.png",
+        "selectedIconPath": "/images/tabbar/school-active.png"
+      },
+      {
+        "pagePath": "pages/experience/experience",
+        "text": "经验",
+        "iconPath": "/images/tabbar/score.png",
+        "selectedIconPath": "/images/tabbar/score-active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "/images/tabbar/user.png",
+        "selectedIconPath": "/images/tabbar/user-active.png"
+      }
+    ]
+  },
+  "usingComponents": {},
+  "cloud": true,
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json"
+}

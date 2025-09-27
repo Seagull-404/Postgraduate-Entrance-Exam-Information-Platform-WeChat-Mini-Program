@@ -1,0 +1,28 @@
+<!--pages/admin/login/login.wxml-->
+<view class="container">
+  <view class="login-box">
+    <view class="logo">
+      <!-- <image src="/images/admin-logo.png" mode="aspectFit"></image> -->
+      <text style="font-size:60rpx;">👨‍💼</text> <!-- 使用表情符号代替 -->
+    </view>
+    <view class="title">管理员登录</view>
+    
+    <view class="input-group">
+      <view class="input-item">
+        <text class="icon">用户名</text>
+        <input class="input" type="text" placeholder="请输入管理员用户名" bindinput="onUsernameInput" value="{{username}}" />
+      </view>
+      
+      <view class="input-item">
+        <text class="icon">密码</text>
+        <input class="input" password="true" placeholder="请输入管理员密码" bindinput="onPasswordInput" value="{{password}}" />
+      </view>
+    </view>
+
+    <button class="login-btn" bindtap="handleLogin" loading="{{isLoading}}">登录</button>
+    
+    <view class="tips">
+      <text>* 本页面仅限管理员登录使用</text>
+    </view>
+  </view>
+</view> 

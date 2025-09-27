@@ -1,0 +1,130 @@
+<!--pages/admin/index/index.wxml-->
+<view class="custom-nav" style="height: {{statusBarHeight + 44}}px;">
+  <view style="height: {{statusBarHeight}}px;"></view>
+  <view class="nav-content">
+    <view class="home-btn" bindtap="navigateToHome">
+      <view class="home-icon">🏠</view>
+      <text>主页</text>
+    </view>
+    <view class="nav-title">管理员中心</view>
+    <view class="placeholder"></view>
+  </view>
+</view>
+
+<view class="admin-container" style="margin-top: {{statusBarHeight + 44}}px;">
+  <view class="admin-header">
+    <view class="admin-info">
+      <image class="admin-avatar" src="/images/avatar.png" mode="aspectFit"></image>
+      <view class="admin-details">
+        <view class="admin-name">{{admin.username || '管理员'}}</view>
+        <view class="admin-role">系统管理员</view>
+      </view>
+    </view>
+    <view class="admin-logout" bindtap="handleLogout">退出登录</view>
+  </view>
+  
+  <view class="stats-container">
+    <view class="stats-header">
+      <view class="stats-title">数据概览</view>
+      <view class="stats-refresh" bindtap="refreshStats">刷新</view>
+    </view>
+    <view class="stats-grid">
+      <view class="stats-item" bindtap="navigateToSchool">
+        <view class="stats-icon school-icon">🏫</view>
+        <view class="stats-value">{{stats.schoolCount}}</view>
+        <view class="stats-label">学校数量</view>
+      </view>
+      <view class="stats-item" bindtap="navigateToMajor">
+        <view class="stats-icon major-icon">📚</view>
+        <view class="stats-value">{{stats.majorCount}}</view>
+        <view class="stats-label">专业数量</view>
+      </view>
+      <view class="stats-item" bindtap="navigateToPolicy">
+        <view class="stats-icon policy-icon">📋</view>
+        <view class="stats-value">{{stats.policyCount}}</view>
+        <view class="stats-label">政策数量</view>
+      </view>
+      <view class="stats-item" bindtap="navigateToUser">
+        <view class="stats-icon user-icon">👤</view>
+        <view class="stats-value">{{stats.userCount}}</view>
+        <view class="stats-label">用户数量</view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="menu-container">
+    <view class="menu-title">数据管理</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="navigateToSchool">
+        <view class="menu-icon school">🏫</view>
+        <view class="menu-info">
+          <view class="menu-name">学校管理</view>
+          <view class="menu-desc">添加、编辑和删除学校信息</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="navigateToMajor">
+        <view class="menu-icon major">📚</view>
+        <view class="menu-info">
+          <view class="menu-name">专业管理</view>
+          <view class="menu-desc">添加、编辑和删除专业信息</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="navigateToPolicy">
+        <view class="menu-icon policy">📋</view>
+        <view class="menu-info">
+          <view class="menu-name">政策管理</view>
+          <view class="menu-desc">添加、编辑和删除考研政策</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+      <view class="menu-item" bindtap="navigateToUser">
+        <view class="menu-icon user">👤</view>
+        <view class="menu-info">
+          <view class="menu-name">用户管理</view>
+          <view class="menu-desc">管理平台用户信息和权限</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="quick-actions">
+    <view class="quick-action-title">快捷操作</view>
+    <view class="quick-action-grid">
+      <view class="quick-action-item" bindtap="navigateToAddSchool">
+        <view class="quick-action-icon">➕</view>
+        <view class="quick-action-name">添加学校</view>
+      </view>
+      <view class="quick-action-item" bindtap="navigateToAddMajor">
+        <view class="quick-action-icon">➕</view>
+        <view class="quick-action-name">添加专业</view>
+      </view>
+      <view class="quick-action-item" bindtap="navigateToAddPolicy">
+        <view class="quick-action-icon">➕</view>
+        <view class="quick-action-name">添加政策</view>
+      </view>
+      <view class="quick-action-item" bindtap="exportData">
+        <view class="quick-action-icon">📊</view>
+        <view class="quick-action-name">导出数据</view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="system-info">
+    <view class="system-info-title">系统信息</view>
+    <view class="system-info-item">
+      <view class="system-info-label">当前版本</view>
+      <view class="system-info-value">V1.0.0</view>
+    </view>
+    <view class="system-info-item">
+      <view class="system-info-label">上次更新</view>
+      <view class="system-info-value">2023-10-30</view>
+    </view>
+    <view class="system-info-item">
+      <view class="system-info-label">登录时间</view>
+      <view class="system-info-value">{{loginTime}}</view>
+    </view>
+  </view>
+</view> 

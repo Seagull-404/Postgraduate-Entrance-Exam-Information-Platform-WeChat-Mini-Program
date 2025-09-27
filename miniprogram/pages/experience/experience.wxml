@@ -1,0 +1,96 @@
+<view class="page">
+  <!-- 顶部导航 -->
+  <view class="nav">
+    <view class="back" bindtap="navigateBack">
+      <image class="back-icon" src="/images/icons/back.png" mode="aspectFit"></image>
+    </view>
+    <view class="page-title">经验分享</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- 搜索区域 -->
+  <view class="search-area">
+    <view class="search-box">
+      <image class="search-icon" src="/images/icons/search.png" mode="aspectFit"></image>
+      <input class="search-input" placeholder="搜索经验标题、院校或专业" bindinput="onSearch" />
+    </view>
+  </view>
+
+  <!-- 筛选条件 -->
+  <view class="filter-section">
+    <view class="tab-list">
+      <view class="tab {{filterType === 'all' ? 'active' : ''}}" bindtap="changeFilterType" data-type="all">全部</view>
+      <view class="tab {{filterType === 'school' ? 'active' : ''}}" bindtap="changeFilterType" data-type="school">按院校</view>
+      <view class="tab {{filterType === 'major' ? 'active' : ''}}" bindtap="changeFilterType" data-type="major">按专业</view>
+    </view>
+    
+    <!-- 筛选选择器 -->
+    <view class="filter-picker" wx:if="{{filterType !== 'all'}}">
+      <picker wx:if="{{filterType === 'school'}}" mode="selector" range="{{schools}}" bindchange="selectFilter">
+        <view class="picker">
+          <text>{{currentFilter || '选择院校'}}</text>
+          <image class="picker-arrow" src="/images/icons/arrow-down.png" mode="aspectFit"></image>
+        </view>
+      </picker>
+      <picker wx:if="{{filterType === 'major'}}" mode="selector" range="{{majors}}" bindchange="selectFilter">
+        <view class="picker">
+          <text>{{currentFilter || '选择专业'}}</text>
+          <image class="picker-arrow" src="/images/icons/arrow-down.png" mode="aspectFit"></image>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <scroll-view scroll-y class="content">
+    <!-- 发布按钮 -->
+    <view class="publish-button" bindtap="publishExperience">
+      <image class="publish-icon" src="/images/icons/publish.png" mode="aspectFit"></image>
+      <text>分享我的经验</text>
+    </view>
+
+    <!-- 经验列表 -->
+    <view class="exp-list">
+      <block wx:if="{{experiences.length > 0}}">
+        <view class="exp-card" wx:for="{{experiences}}" wx:key="_id" bindtap="viewDetail" data-id="{{item._id}}">
+          <view class="exp-user">
+            <image class="exp-avatar" src="{{item.avatar || '/images/avatar/default.png'}}" mode="aspectFill"></image>
+            <view class="exp-user-info">
+              <view class="exp-username">{{item.author}}</view>
+              <view class="exp-school">{{item.school}} · {{item.major}}</view>
+            </view>
+          </view>
+          <view class="exp-title">{{item.title}}</view>
+          <view class="exp-preview">{{item.content}}</view>
+          <view class="exp-footer">
+            <view class="exp-time">{{item.createTime}}</view>
+            <view class="exp-likes" catchtap="likeExperience" data-id="{{item._id}}">
+              <image src="/images/icons/like.png" mode="aspectFit"></image>
+              <text>{{item.likes || 0}} 人点赞</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      
+      <!-- 无数据提示 -->
+      <view class="no-data" wx:if="{{!loading && experiences.length === 0}}">
+        <image class="no-data-image" src="/images/icons/no-data.png" mode="aspectFit"></image>
+        <text class="no-data-text">暂无相关经验分享</text>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="load-status">
+      <view class="loading" wx:if="{{loading}}">
+        <view class="loading-icon"></view>
+        <text class="loading-text">加载中...</text>
+      </view>
+      <view class="load-more" wx:elif="{{hasMore}}" bindtap="loadMore">
+        <text>加载更多</text>
+      </view>
+      <view class="no-more" wx:else>
+        <text>没有更多数据了</text>
+      </view>
+    </view>
+  </scroll-view>
+</view> 

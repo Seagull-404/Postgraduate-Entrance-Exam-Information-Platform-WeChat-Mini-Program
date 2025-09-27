@@ -1,0 +1,99 @@
+/* pages/policy/policy.wxss */
+.container {
+  padding: 20rpx;
+  background: #f6f6f6;
+}
+
+/* 搜索框样式 */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 60rpx;
+  font-size: 28rpx;
+}
+
+.search-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-left: 20rpx;
+}
+
+/* 分类列表样式 */
+.category-list {
+  display: flex;
+  background: #fff;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.category-item {
+  padding: 10rpx 30rpx;
+  font-size: 28rpx;
+  color: #666;
+  margin-right: 20rpx;
+  border-radius: 30rpx;
+}
+
+.category-item.active {
+  background: #07c160;
+  color: #fff;
+}
+
+/* 政策列表样式 */
+.policy-list {
+  background: #fff;
+  border-radius: 8rpx;
+}
+
+.policy-item {
+  padding: 30rpx;
+  border-bottom: 1px solid #eee;
+}
+
+.policy-item:last-child {
+  border-bottom: none;
+}
+
+.policy-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.policy-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.policy-summary {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 加载更多样式 */
+.load-more, .no-more {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.load-more text {
+  color: #07c160;
+}

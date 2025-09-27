@@ -1,0 +1,7 @@
+# 忽略 node_modules 目录和常见扩展包
+node_modules/
+miniprogram_npm/
+.DS_Store
+*.log
+.env
+.temp/

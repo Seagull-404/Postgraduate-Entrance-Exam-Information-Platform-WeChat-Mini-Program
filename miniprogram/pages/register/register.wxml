@@ -1,0 +1,120 @@
+<view class="container">
+  <view class="top-section">
+    <view class="bg-image"></view>
+    <view class="back-button" bindtap="navigateBack">
+      <text class="cuIcon-back"></text>
+    </view>
+  </view>
+
+  <view class="register-area">
+    <view class="register-header">
+      <view class="title">用户注册</view>
+      <view class="subtitle">请填写以下信息完成注册</view>
+    </view>
+
+    <!-- 头像上传区域 -->
+    <view class="avatar-section">
+      <view class="avatar-wrapper" bindtap="chooseAvatar">
+        <image class="avatar" src="{{formData.avatarUrl || '/images/default-avatar.png'}}"></image>
+        <view class="avatar-overlay">
+          <text class="avatar-text">点击上传头像</text>
+        </view>
+      </view>
+      <view class="error-text" wx:if="{{formErrors.avatar}}">{{formErrors.avatar}}</view>
+    </view>
+
+    <!-- 昵称输入 -->
+    <view class="input-group">
+      <view class="input-label">昵称</view>
+      <input 
+        class="input-field {{formErrors.nickname ? 'error' : ''}}"
+        type="text"
+        placeholder="请输入您的昵称"
+        value="{{formData.nickname}}"
+        data-field="nickname"
+        bindinput="inputChange"
+      />
+      <view class="error-text" wx:if="{{formErrors.nickname}}">{{formErrors.nickname}}</view>
+    </view>
+
+    <!-- 用户名输入 -->
+    <view class="input-group">
+      <view class="input-label">账号</view>
+      <input 
+        class="input-field {{formErrors.username ? 'error' : ''}}"
+        type="text"
+        placeholder="请输入账号"
+        value="{{formData.username}}"
+        data-field="username"
+        bindinput="inputChange"
+      />
+      <view class="error-text" wx:if="{{formErrors.username}}">{{formErrors.username}}</view>
+    </view>
+
+    <!-- 手机号输入 -->
+    <view class="input-group">
+      <view class="input-label">手机号</view>
+      <input 
+        class="input-field {{formErrors.phone ? 'error' : ''}}"
+        type="number"
+        placeholder="请输入手机号"
+        value="{{formData.phone}}"
+        data-field="phone"
+        bindinput="inputChange"
+      />
+      <view class="error-text" wx:if="{{formErrors.phone}}">{{formErrors.phone}}</view>
+    </view>
+
+    <!-- 密码输入 -->
+    <view class="input-group">
+      <view class="input-label">密码</view>
+      <view class="password-container">
+        <input 
+          class="input-field {{formErrors.password ? 'error' : ''}}"
+          type="{{showPassword ? 'text' : 'password'}}"
+          placeholder="请输入密码"
+          value="{{formData.password}}"
+          data-field="password"
+          bindinput="inputChange"
+        />
+        <view class="password-toggle" bindtap="togglePasswordVisibility">
+          <text class="{{showPassword ? 'cuIcon-attentionforbid' : 'cuIcon-attention'}}"></text>
+        </view>
+      </view>
+      <view class="error-text" wx:if="{{formErrors.password}}">{{formErrors.password}}</view>
+    </view>
+
+    <!-- 确认密码输入 -->
+    <view class="input-group">
+      <view class="input-label">确认密码</view>
+      <view class="password-container">
+        <input 
+          class="input-field {{formErrors.confirmPassword ? 'error' : ''}}"
+          type="{{showConfirmPassword ? 'text' : 'password'}}"
+          placeholder="请再次输入密码"
+          value="{{formData.confirmPassword}}"
+          data-field="confirmPassword"
+          bindinput="inputChange"
+        />
+        <view class="password-toggle" bindtap="toggleConfirmPasswordVisibility">
+          <text class="{{showConfirmPassword ? 'cuIcon-attentionforbid' : 'cuIcon-attention'}}"></text>
+        </view>
+      </view>
+      <view class="error-text" wx:if="{{formErrors.confirmPassword}}">{{formErrors.confirmPassword}}</view>
+    </view>
+
+    <!-- 注册按钮 -->
+    <button 
+      class="register-button {{isRegistering ? 'disabled' : ''}}"
+      bindtap="register"
+      disabled="{{isRegistering}}"
+    >
+      {{isRegistering ? '注册中...' : '注册'}}
+    </button>
+
+    <!-- 登录提示 -->
+    <view class="login-prompt">
+      已有账号？<text class="login-link" bindtap="navigateToLogin">去登录</text>
+    </view>
+  </view>
+</view>

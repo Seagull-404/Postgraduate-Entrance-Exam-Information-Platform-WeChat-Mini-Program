@@ -1,0 +1,174 @@
+<!--pages/user/user.wxml-->
+<view class="page-container">
+  <view class="profile-section">
+    <!-- 未登录状态 -->
+    <block wx:if="{{!isLogin}}">
+      <view class="profile-card not-login">
+        <view class="profile-header">
+          <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+          <text class="title">退役士兵考研信息平台</text>
+          <text class="subtitle">登录后获取更多功能</text>
+        </view>
+        
+        <view class="login-buttons">
+          <button class="auth-btn login-btn" bindtap="navigateToLogin">用户登录</button>
+          <button class="auth-btn admin-btn" bindtap="navigateToAdminLogin">管理员登录</button>
+          <button class="auth-btn register-btn" bindtap="navigateToRegister">注册新账号</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 已登录状态 -->
+    <block wx:else>
+      <view class="profile-card logged-in">
+        <view class="avatar-container">
+          <image 
+            class="avatar" 
+            src="{{userInfo.avatarUrl ? userInfo.avatarUrl : '/images/avatar.png'}}" 
+            mode="aspectFill"
+            binderror="onAvatarError"
+          ></image>
+        </view>
+        <view class="user-info">
+          <text class="username">{{userInfo.nickname || userInfo.name || userInfo.nickName || '用户'}}</text>
+          <view class="role-badge {{isAdmin ? 'admin-badge' : 'user-badge'}}">
+            <text>{{isAdmin ? '管理员' : '普通用户'}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 功能菜单区域 -->
+  <view class="function-section">
+    <!-- 未登录展示功能介绍 -->
+    <block wx:if="{{!isLogin}}">
+      <view class="feature-grid">
+        <view class="feature-item">
+          <image class="feature-icon" src="/images/policy-icon.png"></image>
+          <text class="feature-name">政策资讯</text>
+        </view>
+        <view class="feature-item">
+          <image class="feature-icon" src="/images/school-icon.png"></image>
+          <text class="feature-name">院校信息</text>
+        </view>
+        <view class="feature-item">
+          <image class="feature-icon" src="/images/score-icon.png"></image>
+          <text class="feature-name">分数查询</text>
+        </view>
+        <view class="feature-item">
+          <image class="feature-icon" src="/images/feedback-icon.png"></image>
+          <text class="feature-name">意见反馈</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 已登录显示功能菜单 -->
+    <block wx:else>
+      <!-- 主要功能区 -->
+      <view class="menu-group">
+        <view class="menu-header">
+          <text>主要功能</text>
+        </view>
+        <view class="menu-list">
+          <!-- 管理员入口 -->
+          <view wx:if="{{isAdmin}}" class="menu-item" hover-class="menu-item-hover" bindtap="navigateToAdminPanel">
+            <view class="menu-icon-container">
+              <image class="menu-icon" src="/images/admin-icon.png"></image>
+            </view>
+            <view class="menu-content">
+              <text class="menu-title">管理员中心</text>
+              <text class="menu-desc">管理系统所有内容</text>
+            </view>
+            <view class="menu-arrow">
+              <text class="arrow-icon">›</text>
+            </view>
+          </view>
+          
+          <view class="menu-item" hover-class="menu-item-hover" bindtap="navigateToCollection">
+            <view class="menu-icon-container">
+              <image class="menu-icon" src="/images/collection-icon.png"></image>
+            </view>
+            <view class="menu-content">
+              <text class="menu-title">我的收藏</text>
+              <text class="menu-desc">查看您收藏的内容</text>
+            </view>
+            <view class="menu-arrow">
+              <text class="arrow-icon">›</text>
+            </view>
+          </view>
+          
+          <view class="menu-item" hover-class="menu-item-hover" bindtap="navigateToHistory">
+            <view class="menu-icon-container">
+              <image class="menu-icon" src="/images/history-icon.png"></image>
+            </view>
+            <view class="menu-content">
+              <text class="menu-title">浏览历史</text>
+              <text class="menu-desc">查看您最近浏览的内容</text>
+            </view>
+            <view class="menu-arrow">
+              <text class="arrow-icon">›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 设置区域 -->
+      <view class="menu-group">
+        <view class="menu-header">
+          <text>设置与帮助</text>
+        </view>
+        <view class="menu-list">
+          <view class="menu-item" hover-class="menu-item-hover" bindtap="navigateToFeedback">
+            <view class="menu-icon-container">
+              <image class="menu-icon" src="/images/feedback-icon.png"></image>
+            </view>
+            <view class="menu-content">
+              <text class="menu-title">意见反馈</text>
+              <text class="menu-desc">提交问题或建议</text>
+            </view>
+            <view class="menu-arrow">
+              <text class="arrow-icon">›</text>
+            </view>
+          </view>
+          
+          <view class="menu-item" hover-class="menu-item-hover" bindtap="navigateToSetting">
+            <view class="menu-icon-container">
+              <image class="menu-icon" src="/images/setting-icon.png"></image>
+            </view>
+            <view class="menu-content">
+              <text class="menu-title">设置</text>
+              <text class="menu-desc">应用设置与个人信息</text>
+            </view>
+            <view class="menu-arrow">
+              <text class="arrow-icon">›</text>
+            </view>
+          </view>
+          
+          <view class="menu-item" hover-class="menu-item-hover" bindtap="navigateToAbout">
+            <view class="menu-icon-container">
+              <image class="menu-icon" src="/images/about-icon.png"></image>
+            </view>
+            <view class="menu-content">
+              <text class="menu-title">关于我们</text>
+              <text class="menu-desc">了解应用信息和团队</text>
+            </view>
+            <view class="menu-arrow">
+              <text class="arrow-icon">›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 退出登录按钮 -->
+      <view class="action-section">
+        <button class="action-button logout" hover-class="button-hover" bindtap="handleLogout">退出登录</button>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 页脚版权区域 -->
+  <view class="footer">
+    <text class="copyright">Copyright © 2023 退役士兵考研信息平台 All Rights Reserved</text>
+  </view>
+</view>

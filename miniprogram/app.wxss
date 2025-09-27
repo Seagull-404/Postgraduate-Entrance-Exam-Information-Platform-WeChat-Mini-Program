@@ -1,0 +1,216 @@
+/**app.wxss**/
+/* 导入字体图标 */
+@font-face {
+  font-family: 'iconfont';
+  src: url('//at.alicdn.com/t/font_3362892_3bdcn5ouu7i.eot');
+  src: url('//at.alicdn.com/t/font_3362892_3bdcn5ouu7i.eot?#iefix') format('embedded-opentype'),
+       url('//at.alicdn.com/t/font_3362892_3bdcn5ouu7i.woff2') format('woff2'),
+       url('//at.alicdn.com/t/font_3362892_3bdcn5ouu7i.woff') format('woff'),
+       url('//at.alicdn.com/t/font_3362892_3bdcn5ouu7i.ttf') format('truetype'),
+       url('//at.alicdn.com/t/font_3362892_3bdcn5ouu7i.svg#iconfont') format('svg');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 32rpx;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 图标定义 */
+.icon-search:before { content: "\e65c"; }
+.icon-add:before { content: "\e6b9"; }
+.icon-select:before { content: "\e6cc"; }
+.icon-delete:before { content: "\e68e"; }
+.icon-edit:before { content: "\e66e"; }
+.icon-check:before { content: "\e605"; }
+.icon-close:before { content: "\e646"; }
+.icon-location:before { content: "\e651"; }
+.icon-tag:before { content: "\e64d"; }
+.icon-school:before { content: "\e724"; }
+.icon-upload:before { content: "\e75d"; }
+.icon-arrow-down:before { content: "\e665"; }
+.icon-success:before { content: "\e73d"; }
+.icon-error:before { content: "\e639"; }
+.icon-warning:before { content: "\e73c"; }
+.icon-empty:before { content: "\e664"; }
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+}
+
+/* 通用样式 */
+page {
+  --primary-color: #4e54c8;
+  --primary-gradient: linear-gradient(135deg, #4e54c8, #8f94fb);
+  --danger-color: #ff416c;
+  --success-color: #07c160;
+  --warning-color: #ffc300;
+  --text-color: #333;
+  --text-color-secondary: #666;
+  --text-color-light: #999;
+  --background-color: #f0f2f5;
+  --card-background: #fff;
+  --border-color: rgba(0, 0, 0, 0.05);
+  --box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+/* 清除按钮默认样式 */
+button {
+  padding: 0;
+  font-weight: normal;
+  border-radius: 0;
+  background-color: transparent;
+}
+button::after {
+  border: none;
+}
+
+/* 隐藏滚动条但允许滚动 */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+
+/* 点击态效果 */
+.hover-effect {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+/* 文字单行省略 */
+.text-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 文字多行省略 */
+.text-ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 通用样式 */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 24rpx 0;
+  border-radius: 8rpx;
+  font-weight: 500;
+  font-size: 32rpx;
+}
+
+.btn-default {
+  background: #fff;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx 40rpx;
+  font-size: 32rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 标题样式 */
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.subtitle {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+/* 表单样式 */
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  border: 1px solid #ddd;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+/* 列表样式 */
+.list-item {
+  padding: 20rpx;
+  border-bottom: 1px solid #eee;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+/* 分割线 */
+.divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 20rpx 0;
+}
+
+/* 次要按钮样式 */
+.btn-secondary {
+  background-color: #fff;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  padding: 22rpx 0;
+  border-radius: 8rpx;
+  font-weight: 500;
+  font-size: 32rpx;
+}

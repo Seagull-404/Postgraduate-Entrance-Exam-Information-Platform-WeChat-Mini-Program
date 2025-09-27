@@ -1,0 +1,72 @@
+<!--pages/search/search.wxml-->
+<view class="container">
+  <!-- 头部搜索信息 -->
+  <view class="search-header">
+    <view class="search-info">
+      <text class="search-keyword">"{{keyword}}"</text>
+      <text class="search-result-count">找到 {{results.schools.length + results.policies.length}} 条结果</text>
+    </view>
+    <view class="back-to-home" bindtap="goToHome">
+      <text>返回首页</text>
+    </view>
+  </view>
+
+  <!-- 搜索结果列表 -->
+  <view class="search-results">
+    <!-- 学校搜索结果 -->
+    <block wx:if="{{results.schools.length > 0}}">
+      <view class="result-section-header">
+        <text class="result-section-title">院校</text>
+        <text class="result-count">{{results.schools.length}}个结果</text>
+      </view>
+      <view class="school-list">
+        <view class="school-item" wx:for="{{results.schools}}" wx:key="id || _id" bindtap="viewSchool" data-id="{{item.id || item._id}}">
+          <image class="school-logo" src="{{item.logo}}" mode="aspectFill"></image>
+          <view class="school-info">
+            <view class="school-name">{{item.name}}</view>
+            <view class="school-meta">
+              <text class="school-location">{{item.location}}</text>
+              <text class="school-type">{{item.type}}</text>
+            </view>
+            <view class="school-desc" wx:if="{{item.description}}">
+              {{item.description}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 政策搜索结果 -->
+    <block wx:if="{{results.policies.length > 0}}">
+      <view class="result-section-header">
+        <text class="result-section-title">政策</text>
+        <text class="result-count">{{results.policies.length}}个结果</text>
+      </view>
+      <view class="policy-list">
+        <view class="policy-item" wx:for="{{results.policies}}" wx:key="id || _id" bindtap="viewPolicy" data-id="{{item.id || item._id}}">
+          <view class="policy-info">
+            <view class="policy-title">{{item.title}}</view>
+            <view class="policy-meta">
+              <text class="policy-date">{{item.date}}</text>
+              <text class="policy-category">{{item.category}}</text>
+            </view>
+            <view class="policy-content" wx:if="{{item.content}}">
+              {{item.content}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 无搜索结果 -->
+    <view class="no-results" wx:if="{{!loading && results.schools.length === 0 && results.policies.length === 0}}">
+      <image class="no-results-icon" src="/images/icons/no-results.png"></image>
+      <text class="no-results-text">没有找到相关结果</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view> 

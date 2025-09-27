@@ -1,0 +1,90 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <image class="loading-icon" src="/images/icons/loading.png"></image>
+    <text>加载中...</text>
+  </view>
+  
+  <!-- 详情内容 -->
+  <block wx:elif="{{experience}}">
+    <!-- 文章头部 -->
+    <view class="article-header">
+      <view class="article-title">{{experience.title}}</view>
+      <view class="article-info">
+        <image class="author-avatar" src="{{experience.avatar || '/images/avatar/default.png'}}"></image>
+        <view class="author-info">
+          <view class="author-name">{{experience.author}}</view>
+          <view class="publish-time">{{experience.createTime}}</view>
+        </view>
+      </view>
+      <view class="article-tags">
+        <view class="tag">{{experience.school}}</view>
+        <view class="tag">{{experience.major}}</view>
+      </view>
+    </view>
+    
+    <!-- 文章内容 -->
+    <view class="article-content">
+      <text>{{experience.content}}</text>
+    </view>
+    
+    <!-- 文章操作栏 -->
+    <view class="article-actions">
+      <view class="action-btn like-btn" bindtap="likeExperience">
+        <image src="/images/icons/like.png"></image>
+        <text>点赞 {{experience.likes || 0}}</text>
+      </view>
+      <view class="action-btn share-btn" bindtap="onShareAppMessage">
+        <image src="/images/icons/share.png"></image>
+        <text>分享</text>
+      </view>
+    </view>
+    
+    <!-- 评论区 -->
+    <view class="comment-section">
+      <view class="section-title">评论（{{comments.length}}）</view>
+      
+      <!-- 评论列表 -->
+      <view class="comment-list">
+        <block wx:if="{{comments.length > 0}}">
+          <view class="comment-item" wx:for="{{comments}}" wx:key="_id">
+            <image class="comment-avatar" src="{{item.avatar || '/images/avatar/default.png'}}"></image>
+            <view class="comment-info">
+              <view class="comment-name">{{item.author}}</view>
+              <view class="comment-time">{{item.createTime}}</view>
+              <view class="comment-content">{{item.content}}</view>
+            </view>
+          </view>
+        </block>
+        
+        <view class="no-comment" wx:else>
+          <text>暂无评论，快来抢沙发吧~</text>
+        </view>
+      </view>
+      
+      <!-- 评论输入框 -->
+      <view class="comment-input-box">
+        <input class="comment-input" type="text" placeholder="写下你的评论..." value="{{commentContent}}" bindinput="onCommentInput" confirm-type="send" bindconfirm="submitComment" />
+        <button class="submit-btn" bindtap="submitComment">发送</button>
+      </view>
+    </view>
+    
+    <!-- 相关经验 -->
+    <view class="related-section" wx:if="{{relatedExperiences.length > 0}}">
+      <view class="section-title">相关经验</view>
+      
+      <view class="related-list">
+        <view class="related-item" wx:for="{{relatedExperiences}}" wx:key="_id" bindtap="viewRelatedExperience" data-id="{{item._id}}">
+          <view class="related-title">{{item.title}}</view>
+          <view class="related-author">{{item.author}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 错误提示 -->
+  <view class="error-view" wx:else>
+    <image src="/images/icons/error.png" mode="aspectFit"></image>
+    <text>内容加载失败，请重试</text>
+  </view>
+</view> 

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "loading": "/components/loading/loading",
+    "empty": "/components/empty/empty"
+  }
+}

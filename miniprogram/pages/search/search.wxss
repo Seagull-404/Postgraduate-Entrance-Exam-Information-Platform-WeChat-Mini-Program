@@ -1,0 +1,221 @@
+/* pages/search/search.wxss */
+.container {
+  padding: 0;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* 搜索头部 */
+.search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.search-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-type {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.search-keyword {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.search-result-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.back-to-home {
+  padding: 12rpx 24rpx;
+  background-color: #f0f0f0;
+  color: #666;
+  font-size: 26rpx;
+  border-radius: 30rpx;
+}
+
+/* 搜索结果 */
+.search-results {
+  padding: 20rpx;
+}
+
+/* 学校列表 */
+.school-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.school-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 30rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.school-logo {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.school-info {
+  flex: 1;
+}
+
+.school-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.school-meta {
+  display: flex;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.school-location {
+  margin-right: 20rpx;
+}
+
+.school-desc {
+  font-size: 26rpx;
+  color: #999;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 政策列表 */
+.policy-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.policy-item {
+  padding: 30rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.policy-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.policy-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+.policy-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.policy-category {
+  color: #07c160;
+}
+
+.policy-content {
+  font-size: 26rpx;
+  color: #999;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* 无结果 */
+.no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+}
+
+.no-results-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.no-results-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 加载中 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 结果分类标题 */
+.result-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 10rpx;
+  margin-bottom: 10rpx;
+  border-bottom: 1px solid #eee;
+}
+
+.result-section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.result-section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 30rpx;
+  background-color: #07c160;
+  border-radius: 4rpx;
+}
+
+.result-count {
+  font-size: 24rpx;
+  color: #999;
+} 

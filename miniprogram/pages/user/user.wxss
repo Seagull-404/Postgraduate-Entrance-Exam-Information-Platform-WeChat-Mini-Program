@@ -1,0 +1,303 @@
+/* pages/user/user.wxss */
+/* 全局容器样式 */
+.page-container {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 顶部个人信息区域 */
+.profile-section {
+  padding: 0 30rpx;
+}
+
+.profile-card {
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin: 30rpx 0;
+}
+
+/* 未登录状态样式 */
+.not-login {
+  background-color: #fff;
+  padding: 40rpx 30rpx;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 30rpx;
+}
+
+.logo {
+  width: 140rpx;
+  height: 140rpx;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #999;
+  text-align: center;
+}
+
+.login-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.auth-btn {
+  height: 90rpx;
+  line-height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+  margin: 0;
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #07c160, #0bae56);
+  color: white;
+  box-shadow: 0 8rpx 16rpx rgba(7, 193, 96, 0.2);
+}
+
+.admin-btn {
+  background-color: white;
+  color: #07c160;
+  border: 1rpx solid #07c160;
+}
+
+.register-btn {
+  background-color: #f5f7fa;
+  color: #333;
+  border: 1rpx solid #ddd;
+}
+
+/* 已登录状态样式 */
+.logged-in {
+  background: linear-gradient(135deg, #07c160, #0bae56);
+  padding: 0;
+  position: relative;
+  height: 300rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.logged-in::before {
+  content: '';
+  position: absolute;
+  right: -100rpx;
+  top: -100rpx;
+  width: 400rpx;
+  height: 400rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.avatar-container {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.2);
+}
+
+.user-info {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.username {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 10rpx;
+}
+
+.role-badge {
+  padding: 4rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.admin-badge {
+  background: rgba(255, 217, 0, 0.3);
+}
+
+.user-badge {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* 功能区域样式 */
+.function-section {
+  flex: 1;
+  padding: 0 30rpx;
+}
+
+/* 未登录状态功能介绍 */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  margin: 20rpx 0;
+}
+
+.feature-item {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.feature-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.feature-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 已登录状态菜单组 */
+.menu-group {
+  margin-bottom: 30rpx;
+}
+
+.menu-header {
+  padding: 20rpx 0 10rpx 20rpx;
+}
+
+.menu-header text {
+  font-size: 28rpx;
+  color: #999;
+  font-weight: 500;
+}
+
+.menu-list {
+  background-color: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item-hover {
+  background-color: #f9f9f9;
+}
+
+.menu-icon-container {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.menu-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.menu-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 6rpx;
+}
+
+.menu-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.menu-arrow {
+  color: #ccc;
+  font-size: 36rpx;
+  font-weight: 300;
+}
+
+/* 退出登录按钮 */
+.action-section {
+  margin: 40rpx 0;
+}
+
+.action-button {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.logout {
+  background-color: white;
+  color: #ff4d4f;
+  border: none;
+}
+
+.button-hover {
+  opacity: 0.8;
+  transform: translateY(2rpx);
+}
+
+/* 页脚版权 */
+.footer {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.copyright {
+  font-size: 24rpx;
+  color: #999;
+}

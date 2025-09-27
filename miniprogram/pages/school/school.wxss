@@ -1,0 +1,219 @@
+/* pages/school/school.wxss */
+/* 页面基础样式 */
+page {
+  --primary-color: #3366ff;
+  --text-color: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --bg-color: #f5f5f5;
+  --bg-card: #ffffff;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  
+  background-color: var(--bg-color);
+  font-size: 28rpx;
+  color: var(--text-color);
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+/* 整体布局 */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 顶部导航栏 */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 10;
+}
+
+.back {
+  width: 100%;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.placeholder {
+  width: 60rpx;
+}
+
+/* 搜索区域 */
+.search-area {
+  padding: 20rpx 30rpx;
+  background-color: var(--bg-card);
+  margin-bottom: 20rpx;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-color);
+  border-radius: 60rpx;
+  padding: 15rpx 25rpx;
+}
+
+.search-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 15rpx;
+  opacity: 0.5;
+}
+
+.search-input {
+  flex: 1;
+  height: 70rpx;
+  font-size: 28rpx;
+}
+
+/* 筛选区域 */
+.filter-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background-color: var(--bg-card);
+  margin-bottom: 20rpx;
+}
+
+.filter-item {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  padding: 10rpx 20rpx;
+  background-color: var(--bg-color);
+  border-radius: 30rpx;
+}
+
+.picker text {
+  max-width: 140rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-arrow {
+  width: 24rpx;
+  height: 24rpx;
+  margin-left: 10rpx;
+  opacity: 0.6;
+}
+
+/* 内容区域 */
+.content {
+  flex: 1;
+  padding: 0 30rpx 30rpx;
+}
+
+/* 院校列表 */
+.school-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.school-card {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-card);
+  padding: 20rpx;
+  border-radius: 20rpx;
+  box-shadow: var(--shadow);
+}
+
+.school-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 15rpx;
+  margin-right: 20rpx;
+  border: 1rpx solid #eee;
+  background-color: #f9f9f9;
+}
+
+.school-info {
+  flex: 1;
+}
+
+.school-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.school-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.school-tag {
+  font-size: 24rpx;
+  color: var(--text-light);
+  background-color: var(--bg-color);
+  padding: 4rpx 15rpx;
+  border-radius: 30rpx;
+}
+
+/* 加载状态 */
+.load-status {
+  text-align: center;
+  padding: 30rpx 0;
+  color: var(--text-light);
+  font-size: 26rpx;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-icon {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid var(--bg-color);
+  border-top: 3rpx solid var(--primary-color);
+  border-radius: 50%;
+  margin-right: 10rpx;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text, .load-more, .no-more {
+  color: var(--text-secondary);
+}
+
+.load-more {
+  color: var(--primary-color);
+}

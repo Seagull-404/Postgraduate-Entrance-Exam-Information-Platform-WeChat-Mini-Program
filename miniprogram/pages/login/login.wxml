@@ -1,0 +1,48 @@
+<view class="login-container">
+  <!-- 顶部背景 -->
+  <view class="top-bg">
+    <image class="wave-bg" src="/images/wave-bg.png" mode="scaleToFill"></image>
+  </view>
+  
+  <!-- Logo和标题 -->
+  <view class="header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <view class="title">退役士兵考研信息平台</view>
+    <view class="slogan">助力每一位退役军人的学业梦想</view>
+  </view>
+
+  <!-- 登录选项卡 -->
+  <view class="login-options">
+    <view class="option-card user-login" bindtap="navigateToUserLogin">
+      <view class="card-icon-container">
+        <image class="card-icon" src="/images/user-login.png" mode="aspectFit"></image>
+      </view>
+      <view class="card-content">
+        <view class="card-title">用户登录</view>
+        <view class="card-desc">获取院校信息、政策解读、考研经验</view>
+      </view>
+      <image class="arrow-icon" src="/images/arrow-right.png"></image>
+    </view>
+
+    <view class="option-card admin-login" bindtap="navigateToAdminLogin">
+      <view class="card-icon-container admin">
+        <image class="card-icon" src="/images/admin-login.png" mode="aspectFit"></image>
+      </view>
+      <view class="card-content">
+        <view class="card-title">管理员登录</view>
+        <view class="card-desc">管理平台内容和用户信息</view>
+      </view>
+      <image class="arrow-icon" src="/images/arrow-right.png"></image>
+    </view>
+  </view>
+
+  <!-- 游客访问按钮 -->
+  <view class="guest-btn" bindtap="continueAsGuest">
+    暂不登录，以游客身份浏览
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="footer">
+    © 2023 退役士兵考研信息平台
+  </view>
+</view> 

@@ -1,0 +1,303 @@
+/* 管理员登录页面样式 */
+/* 基础变量 */
+page {
+  --admin-color: #ff6633;
+  --admin-light: #ffece6;
+  --admin-dark: #cc5229;
+  --text-color: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --bg-color: #f5f7fa;
+  --error-color: #ff4d4f;
+  --success-color: #52c41a;
+  --shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+  --shadow-light: 0 4rpx 14rpx rgba(0, 0, 0, 0.05);
+  
+  background-color: var(--bg-color);
+  font-size: 28rpx;
+  color: var(--text-color);
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+/* 页面容器 */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部背景 */
+.page-top {
+  width: 100%;
+  position: relative;
+}
+
+.header-bg {
+  width: 100%;
+  height: 220rpx;
+  background: linear-gradient(135deg, #2bae85, #14a668);
+  border-radius: 0 0 40rpx 40rpx;
+}
+
+.back-btn {
+  position: absolute;
+  top: 80rpx;
+  left: 30rpx;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.back-btn image {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+/* 登录容器 */
+.login-container {
+  width: 90%;
+  margin: -80rpx auto 0;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.1);
+  padding: 50rpx 40rpx;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 5;
+  flex: 1;
+}
+
+/* 登录头部 */
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+
+.login-logo {
+  width: 140rpx;
+  height: 140rpx;
+  margin-bottom: 20rpx;
+}
+
+.login-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.login-subtitle {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+/* 表单项 */
+.form-item {
+  display: flex;
+  position: relative;
+  margin-bottom: 40rpx;
+  align-items: center;
+  border-bottom: 1rpx solid #e0e0e0;
+  padding-bottom: 20rpx;
+}
+
+.form-icon {
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;      
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.form-icon image {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.form-input {
+  flex: 1;
+  height: 80rpx;
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.form-input.input-error {
+  border-color: #e74c3c;
+}
+
+.error-tip {
+  position: absolute;
+  bottom: -30rpx;
+  left: 70rpx;
+  font-size: 24rpx;
+  color: #e74c3c;
+}
+
+.password-toggle {
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle image {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+/* 选项区域 */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.remember-box {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox {
+  width: 32rpx;
+  height: 32rpx;
+  border: 1rpx solid #ccc;
+  border-radius: 6rpx;
+  margin-right: 10rpx;
+  position: relative;
+}
+
+.checkbox.checked {
+  background-color: #2bae85;
+  border-color: #2bae85;
+}
+
+.checkbox.checked::after {
+  content: '';
+  width: 16rpx;
+  height: 8rpx;
+  border-left: 4rpx solid #fff;
+  border-bottom: 4rpx solid #fff;
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  transform: rotate(-45deg);
+}
+
+.remember-box text, .forget-password text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.forget-password text {
+  color: #2bae85;
+}
+
+/* 按钮 */
+.btn {
+  width: 100%;
+  height: 90rpx;
+  border-radius: 45rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  margin-bottom: 40rpx;
+}
+
+.btn-login {
+  background: linear-gradient(135deg, #2bae85, #14a668);
+  color: #ffffff;
+  box-shadow: 0 10rpx 20rpx rgba(20, 166, 104, 0.2);
+}
+
+/* 底部版权 */
+.footer {
+  width: 100%;
+  padding: 30rpx 0;
+  text-align: center;
+}
+
+.footer text {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 波浪背景 */
+.wave-container {
+  position: absolute;
+  top: -100rpx;
+  left: 0;
+  width: 100%;
+  height: 400rpx;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(145deg, var(--admin-color), #ff8c66);
+  border-radius: 0 0 50% 50%;
+  transform: translateX(-25%);
+}
+
+/* 安全提示 */
+.security-tips {
+  margin-top: 20rpx;
+  padding: 30rpx;
+  background-color: rgba(255, 102, 51, 0.05);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: flex-start;
+}
+
+.tip-icon {
+  margin-right: 20rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background-color: var(--admin-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tip-icon .iconfont {
+  color: var(--admin-color);
+  font-size: 24rpx;
+}
+
+.tip-content {
+  flex: 1;
+}
+
+.tip-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+} 

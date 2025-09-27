@@ -1,0 +1,380 @@
+<!-- miniprogram/pages/admin/school/school.wxml -->
+<view class="container">
+  <!-- 学校列表页面 -->
+  <block wx:if="{{!showForm}}">
+    <!-- 页头部分 -->
+    <view class="page-header">
+      <text class="title">学校管理</text>
+    </view>
+    
+    <!-- 搜索与筛选区 -->
+    <view class="search-filter" role="region" aria-label="搜索与筛选">
+      <!-- 搜索栏 -->
+      <view class="search-bar">
+        <view class="search-input-wrapper">
+          <text class="iconfont icon-search"></text>
+          <input class="search-input" type="text" placeholder="搜索学校名称" value="{{searchKey}}" bindinput="onSearchInput" bindconfirm="searchSchools" confirm-type="search" aria-label="搜索学校名称" />
+          <button class="clear-search" wx:if="{{searchKey}}" bindtap="clearSearch" aria-label="清除搜索">×</button>
+        </view>
+        <button class="search-button" bindtap="searchSchools" aria-label="搜索学校">搜索</button>
+      </view>
+      
+      <!-- 筛选标题 -->
+      <view class="filter-title">
+        <text class="filter-label">筛选条件</text>
+        <view class="filter-reset" bindtap="resetFilters" wx:if="{{hasFilters}}" aria-label="重置所有筛选">
+          <text class="iconfont icon-refresh"></text>
+          <text>重置</text>
+        </view>
+      </view>
+      
+      <!-- 筛选栏 -->
+      <view class="filter-container">
+        <!-- 地区筛选 -->
+        <view class="filter-item">
+          <picker mode="multiSelector" bindchange="handleRegionChange" bindcolumnchange="bindRegionColumnChange" value="{{regionIndex}}" range-key="name" range="{{[regionData, regionData[regionIndex[0]].children, regionData[regionIndex[0]].children[regionIndex[1]].children]}}" aria-label="选择所在地区">
+            <view class="filter-button {{regionArray.length > 0 ? 'active' : ''}}" tabindex="0" role="listbox" aria-haspopup="listbox" aria-expanded="false">
+              <text class="iconfont icon-location"></text>
+              <text class="filter-text">{{regionArray.length > 0 ? regionArray.join(' ') : '所在地区'}}</text>
+              <text class="iconfont icon-down"></text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 学校类型筛选 -->
+        <view class="filter-item">
+          <picker bindchange="handleTypeChange" value="{{typePickerIndex}}" range="{{schoolTypes}}" aria-label="选择学校类型">
+            <view class="filter-button {{typePickerIndex >= 0 ? 'active' : ''}}" tabindex="0" role="listbox" aria-haspopup="listbox" aria-expanded="false">
+              <text class="iconfont icon-type"></text>
+              <text class="filter-text">{{typePickerIndex >= 0 ? schoolTypes[typePickerIndex] : '学校类型'}}</text>
+              <text class="iconfont icon-down"></text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 排序方式 -->
+        <view class="filter-item">
+          <picker bindchange="handleSortChange" value="{{sortIndex}}" range="{{sortOptions}}" aria-label="选择排序方式">
+            <view class="filter-button {{sortIndex >= 0 ? 'active' : ''}}" tabindex="0" role="listbox" aria-haspopup="listbox" aria-expanded="false">
+              <text class="iconfont icon-sort"></text>
+              <text class="filter-text">{{sortIndex >= 0 ? sortOptions[sortIndex] : '默认排序'}}</text>
+              <text class="iconfont icon-down"></text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      
+      <!-- 筛选标签展示区 -->
+      <view class="filter-tags" wx:if="{{hasFilters}}">
+        <view class="filter-tag" wx:if="{{regionArray.length > 0}}">
+          <text>{{regionArray.join(' ')}}</text>
+          <text class="tag-close" data-type="region" bindtap="clearFilter">×</text>
+        </view>
+        <view class="filter-tag" wx:if="{{typePickerIndex >= 0}}">
+          <text>{{schoolTypes[typePickerIndex]}}</text>
+          <text class="tag-close" data-type="type" bindtap="clearFilter">×</text>
+        </view>
+        <view class="filter-tag" wx:if="{{sortIndex >= 0 && sortIndex !== 0}}">
+          <text>{{sortOptions[sortIndex]}}</text>
+          <text class="tag-close" data-type="sort" bindtap="clearFilter">×</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 表格卡片 -->
+    <view class="table-card" role="table" aria-label="学校列表">
+      <!-- 表头 -->
+      <view class="table-header" role="row">
+        <view class="table-cell" style="flex: 3;" role="columnheader">学校信息</view>
+        <view class="table-cell" style="flex: 1;" role="columnheader">类型</view>
+        <view class="table-cell" style="flex: 1;" role="columnheader">地区</view>
+        <view class="table-cell" style="flex: 1;" role="columnheader">操作</view>
+      </view>
+      
+      <!-- 表体 -->
+      <scroll-view class="table-body" scroll-y="true" bindscrolltolower="onReachBottom" enable-back-to-top="true" role="rowgroup">
+        <!-- 骨架屏加载状态 -->
+        <view class="skeleton" wx:if="{{isFirstLoad || (listLoading && schools.length === 0)}}">
+          <block wx:for="{{[1,2,3]}}" wx:key="*this">
+            <view class="skeleton-row" role="row">
+              <view class="skeleton-cell avatar"></view>
+              <view class="skeleton-cell content">
+                <view class="skeleton-line"></view>
+                <view class="skeleton-line short"></view>
+              </view>
+              <view class="skeleton-cell badge"></view>
+              <view class="skeleton-cell badge"></view>
+              <view class="skeleton-cell actions"></view>
+            </view>
+          </block>
+        </view>
+        
+        <!-- 空状态 -->
+        <view class="empty-state" wx:elif="{{!listLoading && schools.length === 0}}">
+          <image class="empty-icon" src="/images/empty.png" mode="aspectFit" alt="暂无学校数据"></image>
+          <text class="empty-text">暂无学校数据</text>
+          <button class="add-btn" bindtap="showAddForm" aria-label="添加学校">添加学校</button>
+        </view>
+        
+        <!-- 学校列表 -->
+        <block wx:elif="{{schools.length > 0}}">
+          <block wx:for="{{schools}}" wx:key="_id">
+            <view class="table-row" hover-class="row-hover" role="row" tabindex="0" aria-label="学校 {{item.name}}">
+              <!-- 学校信息 -->
+              <view class="table-cell" style="flex: 3;">
+                <image class="school-logo" src="{{item.logo || '/images/default-school.png'}}" mode="aspectFill" alt="{{item.name}} Logo"></image>
+                <view class="school-info">
+                  <text class="school-name" bindtap="viewSchoolDetail" data-id="{{item._id}}" tabindex="0" role="link" aria-label="查看学校 {{item.name}} 详情">{{item.name}}</text>
+                  <text class="school-intro">{{item.introduction || '暂无简介'}}</text>
+                </view>
+              </view>
+              <!-- 学校类型 -->
+              <view class="table-cell" style="flex: 1;">
+                <text class="school-type">{{item.type || '未分类'}}</text>
+              </view>
+              <!-- 学校地区 -->
+              <view class="table-cell" style="flex: 1;">
+                <text class="school-region">{{item.region || '未知地区'}}</text>
+              </view>
+              <!-- 操作按钮 - 优化UI -->
+              <view class="table-cell action-cell" style="flex: 1;">
+                <view class="action-buttons">
+                  <button class="action-btn edit-btn" bindtap="onEditSchool" data-index="{{index}}" hover-class="btn-hover" tabindex="0" role="button" aria-label="编辑学校 {{item.name}}">
+                    <text class="iconfont icon-edit"></text>
+                    <text class="btn-text">编辑</text>
+                  </button>
+                  <button class="action-btn delete-btn" bindtap="onDeleteSchool" data-index="{{index}}" hover-class="btn-hover" tabindex="0" role="button" aria-label="删除学校 {{item.name}}">
+                    <text class="iconfont icon-delete"></text>
+                    <text class="btn-text">删除</text>
+                  </button>
+                </view>
+              </view>
+            </view>
+          </block>
+        </block>
+        
+        <!-- 加载更多状态 -->
+        <view class="loading-more" wx:if="{{listLoading && schools.length > 0}}">
+          <view class="loading-icon" aria-hidden="true"></view>
+          <text>加载中...</text>
+        </view>
+        
+        <!-- 加载完毕提示 -->
+        <view class="loaded-all" wx:if="{{!hasMore && schools.length > 0 && !listLoading}}">
+          <text>— 已加载全部数据 —</text>
+        </view>
+      </scroll-view>
+      
+      <!-- 分页器 -->
+      <view class="pagination" wx:if="{{schools.length > 0}}" role="navigation" aria-label="分页导航">
+        <view class="pagination-prev {{currentPage <= 1 ? 'disabled' : ''}}" bindtap="onPrevPage" tabindex="0" role="button" aria-disabled="{{currentPage <= 1}}">
+          <text class="iconfont icon-left"></text>
+        </view>
+        <view class="pagination-item {{currentPage === 1 ? 'active' : ''}}" bindtap="onJumpToPage" data-page="1" tabindex="0" role="button" aria-current="{{currentPage === 1 ? 'page' : 'false'}}">1</view>
+        <view class="pagination-item {{currentPage === 2 ? 'active' : ''}}" bindtap="onJumpToPage" data-page="2" tabindex="0" role="button" aria-current="{{currentPage === 2 ? 'page' : 'false'}}" wx:if="{{totalPages >= 2}}">2</view>
+        <view class="pagination-item {{currentPage === 3 ? 'active' : ''}}" bindtap="onJumpToPage" data-page="3" tabindex="0" role="button" aria-current="{{currentPage === 3 ? 'page' : 'false'}}" wx:if="{{totalPages >= 3}}">3</view>
+        <view class="pagination-ellipsis" wx:if="{{totalPages > 3 && currentPage < totalPages - 1}}">...</view>
+        <view class="pagination-item {{currentPage === totalPages ? 'active' : ''}}" bindtap="onJumpToPage" data-page="{{totalPages}}" tabindex="0" role="button" aria-current="{{currentPage === totalPages ? 'page' : 'false'}}" wx:if="{{totalPages > 3}}">{{totalPages}}</view>
+        <view class="pagination-next {{currentPage >= totalPages ? 'disabled' : ''}}" bindtap="onNextPage" tabindex="0" role="button" aria-disabled="{{currentPage >= totalPages}}">
+          <text class="iconfont icon-right"></text>
+        </view>
+        <view class="pagination-info">
+          <text>共{{total}}条</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部添加按钮 -->
+    <view class="floating-add-btn" bindtap="showAddForm" hover-class="floating-btn-hover">
+      <text class="iconfont icon-add"></text>
+      <text>添加学校</text>
+    </view>
+  </block>
+  
+  <!-- 添加/编辑学校表单 -->
+  <block wx:else>
+    <view class="form-page fade-in" animation="{{formAnimation}}">
+      <!-- 表单头部 -->
+      <view class="form-header">
+        <view class="back-btn" bindtap="onCancelForm" tabindex="0" role="button" aria-label="返回学校列表">
+          <text class="iconfont icon-back"></text>
+          <text>返回</text>
+        </view>
+        <view class="form-title">{{isEdit ? '编辑学校' : '添加学校'}}</view>
+        <view class="placeholder"></view>
+      </view>
+      
+      <!-- 表单内容 -->
+      <scroll-view class="form-scroll" scroll-y="true" enable-back-to-top="true" role="form" aria-label="学校信息表单">
+        <!-- 基础信息卡片 -->
+        <view class="form-card">
+          <view class="card-title">基本信息</view>
+          
+          <view class="form-item">
+            <view class="form-label required">学校名称</view>
+            <input class="form-control {{formErrors.name ? 'error' : ''}}" 
+                  value="{{formData.name}}" 
+                  placeholder="请输入学校名称" 
+                  bindinput="handleInputChange" 
+                  bindblur="validateField" 
+                  data-field="name" 
+                  aria-required="true"
+                  aria-invalid="{{formErrors.name ? 'true' : 'false'}}" />
+            <view class="error-message" wx:if="{{formErrors.name}}" role="alert">{{formErrors.name}}</view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label required">学校类型</view>
+            <picker bindchange="handleTypeChange" value="{{typePickerIndex}}" range="{{schoolTypes}}" aria-required="true" aria-invalid="{{formErrors.type ? 'true' : 'false'}}">
+              <view class="form-control picker {{formErrors.type ? 'error' : ''}}" tabindex="0" role="listbox" aria-label="选择学校类型">
+                {{typePickerIndex >= 0 ? schoolTypes[typePickerIndex] : '请选择学校类型'}}
+              </view>
+            </picker>
+            <view class="error-message" wx:if="{{formErrors.type}}" role="alert">{{formErrors.type}}</view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label required">所在地区</view>
+            <picker mode="multiSelector" bindchange="handleRegionChange" bindcolumnchange="bindRegionColumnChange" value="{{regionIndex}}" range-key="name" range="{{[regionData, regionData[regionIndex[0]].children, regionData[regionIndex[0]].children[regionIndex[1]].children]}}" aria-required="true" aria-invalid="{{formErrors.region ? 'true' : 'false'}}">
+              <view class="form-control picker {{formErrors.region ? 'error' : ''}}" tabindex="0" role="listbox" aria-label="选择所在地区">
+                {{formData.region || '请选择所在地区'}}
+              </view>
+            </picker>
+            <view class="error-message" wx:if="{{formErrors.region}}" role="alert">{{formErrors.region}}</view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">详细地址</view>
+            <input class="form-control" 
+                  value="{{formData.address}}" 
+                  placeholder="请输入详细地址" 
+                  bindinput="handleInputChange" 
+                  data-field="address" 
+                  aria-required="false" />
+          </view>
+        </view>
+        
+        <!-- 联系信息卡片 -->
+        <view class="form-card">
+          <view class="card-title">联系信息</view>
+          
+          <view class="form-item">
+            <view class="form-label">联系电话</view>
+            <input class="form-control" 
+                  type="number"
+                  value="{{formData.phone}}" 
+                  placeholder="请输入联系电话" 
+                  bindinput="handleInputChange" 
+                  data-field="phone" 
+                  aria-required="false" />
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">官方网站</view>
+            <input class="form-control" 
+                  value="{{formData.website}}" 
+                  placeholder="请输入官方网站网址" 
+                  bindinput="handleInputChange" 
+                  data-field="website" 
+                  aria-required="false" />
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">电子邮箱</view>
+            <input class="form-control" 
+                  type="email"
+                  value="{{formData.email}}" 
+                  placeholder="请输入电子邮箱" 
+                  bindinput="handleInputChange" 
+                  data-field="email" 
+                  aria-required="false" />
+          </view>
+        </view>
+        
+        <!-- 学校详情卡片 -->
+        <view class="form-card">
+          <view class="card-title">学校详情</view>
+          
+          <view class="form-item">
+            <view class="form-label">学校简介</view>
+            <textarea class="form-textarea" 
+                     value="{{formData.introduction}}" 
+                     placeholder="请输入学校简介，例如：学校创建时间、历史沿革、办学理念等信息 (500字以内)" 
+                     bindinput="handleInputChange" 
+                     bindblur="validateField" 
+                     data-field="introduction"
+                     maxlength="500"
+                     aria-required="false"></textarea>
+            <view class="text-counter">{{formData.introduction ? formData.introduction.length : 0}}/500</view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">学校特色</view>
+            <textarea class="form-textarea" 
+                     value="{{formData.features}}" 
+                     placeholder="请输入学校特色，例如：优势专业、教学特点、校园文化等 (500字以内)" 
+                     bindinput="handleInputChange" 
+                     bindblur="validateField" 
+                     data-field="features"
+                     maxlength="500"
+                     aria-required="false"></textarea>
+            <view class="text-counter">{{formData.features ? formData.features.length : 0}}/500</view>
+          </view>
+        </view>
+        
+        <!-- 图片上传卡片 -->
+        <view class="form-card">
+          <view class="card-title">学校图片</view>
+          
+          <view class="form-item">
+            <view class="form-label required">学校Logo</view>
+            <view class="upload-area">
+              <view class="preview-wrapper" wx:if="{{formData.logo}}">
+                <image class="preview-image" src="{{formData.logo}}" mode="aspectFill" alt="学校Logo"></image>
+                <view class="remove-image" bindtap="onDeleteLogo" tabindex="0" role="button" aria-label="删除学校Logo">×</view>
+              </view>
+              <view class="upload-button" bindtap="onUploadLogo" wx:else tabindex="0" role="button" aria-label="上传学校Logo">
+                <text class="iconfont icon-add"></text>
+                <text>上传Logo</text>
+              </view>
+            </view>
+            <view class="error-message" wx:if="{{formErrors.logo}}" role="alert">{{formErrors.logo}}</view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">学校封面</view>
+            <view class="upload-area">
+              <view class="preview-wrapper" wx:if="{{formData.banner}}">
+                <image class="preview-image" src="{{formData.banner}}" mode="aspectFill" alt="学校封面"></image>
+                <view class="remove-image" bindtap="onDeleteBanner" tabindex="0" role="button" aria-label="删除学校封面">×</view>
+              </view>
+              <view class="upload-button" bindtap="onUploadBanner" wx:else tabindex="0" role="button" aria-label="上传学校封面">
+                <text class="iconfont icon-add"></text>
+                <text>上传封面</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      
+      <!-- 表单底部按钮 -->
+      <view class="form-actions">
+        <button class="cancel-btn" bindtap="onCancelForm" tabindex="0" aria-label="取消添加或编辑">取消</button>
+        <button class="submit-btn" bindtap="submitForm" disabled="{{isSubmitting}}" aria-busy="{{isSubmitting}}" aria-label="{{isSubmitting ? '提交中' : '保存'}}">
+          {{isSubmitting ? '提交中...' : '保存'}}
+        </button>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 确认取消弹窗 -->
+  <modal wx:if="{{showCancelConfirm}}" title="确认取消" showCancel showConfirm confirmText="确定" cancelText="继续编辑" bindconfirm="confirmCancel" bindcancel="cancelCancel" aria-modal="true" role="dialog" aria-labelledby="cancelConfirmTitle" aria-describedby="cancelConfirmDesc">
+    <view id="cancelConfirmTitle" class="modal-title">确认取消</view>
+    <view id="cancelConfirmDesc" class="modal-desc">您有未保存的更改，确定要放弃吗？</view>
+  </modal>
+
+  <!-- 提示框 -->
+  <view class="toast-wrapper" wx:if="{{showToast}}">
+    <view class="toast" role="alert">{{toastMessage}}</view>
+  </view>
+</view>

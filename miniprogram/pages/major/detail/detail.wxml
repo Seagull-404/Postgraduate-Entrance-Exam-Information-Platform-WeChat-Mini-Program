@@ -1,0 +1,55 @@
+<!--major/detail/detail.wxml-->
+<view class="container">
+  <view class="major-detail">
+    <!-- 专业基本信息 -->
+    <view class="major-header">
+      <view class="major-title">
+        <text class="major-name">{{major.name}}</text>
+        <text class="major-code">{{major.code}}</text>
+      </view>
+      <view class="major-tags">
+        <view class="tag category">{{major.category || '未分类'}}</view>
+        <view class="tag level">{{major.level || '本科'}}</view>
+      </view>
+    </view>
+
+    <!-- 专业简介 -->
+    <view class="section">
+      <view class="section-title">专业简介</view>
+      <view class="section-content">{{major.introduction || '暂无简介'}}</view>
+    </view>
+
+    <!-- 主要课程 -->
+    <view class="section">
+      <view class="section-title">主要课程</view>
+      <view class="section-content">
+        <view wx:if="{{major.courses && major.courses.length > 0}}">
+          <view class="course-item" wx:for="{{major.courses}}" wx:key="*this">
+            • {{item}}
+          </view>
+        </view>
+        <view wx:else class="empty-tip">暂无课程信息</view>
+      </view>
+    </view>
+
+    <!-- 就业方向 -->
+    <view class="section">
+      <view class="section-title">就业方向</view>
+      <view class="section-content">{{major.employment || '暂无就业信息'}}</view>
+    </view>
+
+    <!-- 相关院校 -->
+    <view class="section" wx:if="{{major.schools && major.schools.length > 0}}">
+      <view class="section-title">相关院校</view>
+      <view class="school-list">
+        <view class="school-item" wx:for="{{major.schools}}" wx:key="id" bindtap="viewSchool" data-id="{{item.id}}">
+          <image class="school-logo" src="{{item.logo}}" mode="aspectFit"></image>
+          <view class="school-info">
+            <text class="school-name">{{item.name}}</text>
+            <text class="school-score" wx:if="{{item.score}}">分数线: {{item.score}}分</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view> 

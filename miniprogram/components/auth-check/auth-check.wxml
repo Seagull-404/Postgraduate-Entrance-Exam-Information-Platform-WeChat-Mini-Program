@@ -1,0 +1,11 @@
+<view class="auth-check">
+  <block wx:if="{{isChecking}}">
+    <slot name="loading"></slot>
+  </block>
+  <block wx:elif="{{checkResult}}">
+    <slot></slot>
+  </block>
+  <block wx:else>
+    <slot name="unauthorized"></slot>
+  </block>
+</view> 

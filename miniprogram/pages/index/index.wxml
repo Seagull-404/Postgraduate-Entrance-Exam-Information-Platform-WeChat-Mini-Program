@@ -1,0 +1,129 @@
+<!--index.wxml-->
+<view class="page">
+  
+
+  <!-- 搜索区域 -->
+  <view class="search-area">
+    <view class="search-box">
+      <image class="search-icon" src="/images/icons/search.png" mode="aspectFit"></image>
+      <input class="search-input" placeholder="搜索院校、专业或政策" confirm-type="search" bindconfirm="onSearch" bindinput="onSearchInput" value="{{searchKeyword}}"/>
+    </view>
+  </view>
+
+  <!-- 功能区域 -->
+  <scroll-view scroll-y class="content">
+    <!-- 初始化提示 -->
+    <view class="init-tip" wx:if="{{true}}">
+      <view class="init-content" bindtap="initDatabase">
+        <image class="init-icon" src="/images/icons/database.png" mode="aspectFit"></image>
+        <view class="init-text">首次使用，点击初始化数据</view>
+      </view>
+    </view>
+    
+    <!-- 功能导航 -->
+    <view class="feature-nav">
+      <view class="feature-item" bindtap="navigateToPolicy">
+        <image class="feature-icon" src="/images/icons/zhengche.png" mode="aspectFit"></image>
+        <text class="feature-name">政策</text>
+      </view>
+      <view class="feature-item" bindtap="navigateToSchool">
+        <image class="feature-icon" src="/images/icons/school.png" mode="aspectFit"></image>
+        <text class="feature-name">院校</text>
+      </view>
+      <view class="feature-item" bindtap="navigateToMajor">
+        <image class="feature-icon" src="/images/icons/major.png" mode="aspectFit"></image>
+        <text class="feature-name">专业</text>
+      </view>
+      <view class="feature-item" bindtap="navigateToScore">
+        <image class="feature-icon" src="/images/icons/score.png" mode="aspectFit"></image>
+        <text class="feature-name">分数线</text>
+      </view>
+      <view class="feature-item" bindtap="navigateToExperience">
+        <image class="feature-icon" src="/images/icons/experience.png" mode="aspectFit"></image>
+        <text class="feature-name">经验</text>
+      </view>
+    </view>
+
+    <!-- 轮播图 -->
+    <view class="banner-area">
+      <swiper class="banner" indicator-dots autoplay circular>
+        <swiper-item wx:for="{{banners}}" wx:key="id">
+          <image src="{{item.imageUrl || '/images/banners/banner1.png'}}" mode="aspectFill" class="banner-image"></image>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 政策速递 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">政策速递</text>
+        <view class="view-more" bindtap="navigateToPolicy">查看更多</view>
+      </view>
+      <view class="policy-list">
+        <view class="policy-card" wx:for="{{policies}}" wx:key="id" bindtap="viewPolicy" data-id="{{item.id || item._id}}">
+          <view class="policy-title">{{item.title}}</view>
+          <view class="policy-info">
+            <text class="policy-date">{{item.date}}</text>
+            <text class="policy-tag">{{item.category}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 院校推荐 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">院校推荐</text>
+        <view class="view-more" bindtap="navigateToSchool">查看更多</view>
+      </view>
+      <view class="school-list">
+        <view class="school-card" wx:for="{{schools}}" wx:key="id" bindtap="viewSchool" data-id="{{item.id || item._id}}">
+          <image class="school-image" src="{{item.logo || '/images/schools/default.png'}}" mode="aspectFill"></image>
+          <view class="school-info">
+            <view class="school-name">{{item.name}}</view>
+            <view class="school-tags">
+              <text class="school-tag">{{item.location}}</text>
+              <text class="school-tag">{{item.type}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 专业指南 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">专业指南</text>
+        <view class="view-more" bindtap="navigateToMajor">查看更多</view>
+      </view>
+      <scroll-view scroll-x class="major-list">
+        <view class="major-card" wx:for="{{majors}}" wx:key="id" bindtap="viewMajor" data-id="{{item.id || item._id}}">
+          <view class="major-name">{{item.name}}</view>
+          <view class="major-tag">{{item.category}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 经验分享 -->
+    <view class="section" wx:if="{{hotExperiences.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">经验分享</text>
+        <view class="view-more" bindtap="navigateToExperience">查看更多</view>
+      </view>
+      <view class="exp-list">
+        <view class="exp-card" wx:for="{{hotExperiences}}" wx:key="_id" bindtap="viewExperience" data-id="{{item._id}}">
+          <view class="exp-user">
+            <image class="exp-avatar" src="{{item.avatar || '/images/avatar/default.png'}}" mode="aspectFill"></image>
+            <view class="exp-user-info">
+              <view class="exp-username">{{item.author}}</view>
+              <view class="exp-school">{{item.school}} · {{item.major}}</view>
+            </view>
+          </view>
+          <view class="exp-title">{{item.title}}</view>
+          <view class="exp-preview">{{item.content}}</view>
+          <view class="exp-likes">{{item.likes || 0}} 人点赞</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,61 @@
+<!--major.wxml-->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <input 
+      class="search-input" 
+      placeholder="搜索专业名称或代码" 
+      value="{{searchKey}}" 
+      bindinput="onSearchInput"
+      confirm-type="search"
+      bindconfirm="handleSearch"
+    />
+    <view class="search-icon" bindtap="handleSearch">
+      <image src="/images/search-icon.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <!-- 专业分类 -->
+  <scroll-view class="category-list" scroll-x="true">
+    <view 
+      class="category-item {{currentCategory === '' ? 'active' : ''}}" 
+      bindtap="switchCategory" 
+      data-category=""
+    >全部</view>
+    <view 
+      wx:for="{{categories}}" 
+      wx:key="*this" 
+      class="category-item {{currentCategory === item ? 'active' : ''}}" 
+      bindtap="switchCategory" 
+      data-category="{{item}}"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 专业列表 -->
+  <view class="major-list">
+    <view 
+      class="major-item" 
+      wx:for="{{majors}}" 
+      wx:key="id" 
+      bindtap="viewMajor" 
+      data-id="{{item.id}}"
+    >
+      <view class="major-title">
+        <text class="major-name">{{item.name}}</text>
+        <text class="major-code">{{item.code}}</text>
+      </view>
+      <view class="major-info">
+        <text class="major-category">{{item.category}}</text>
+        <text class="major-level">{{item.level}}</text>
+      </view>
+      <view class="major-summary">{{item.summary}}</view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more">
+    <view wx:if="{{isLoading}}" class="loading">加载中...</view>
+    <view wx:elif="{{!hasMore}}" class="no-more">没有更多数据了</view>
+    <view wx:else class="load-more-btn" bindtap="loadMore">加载更多</view>
+  </view>
+</view> 

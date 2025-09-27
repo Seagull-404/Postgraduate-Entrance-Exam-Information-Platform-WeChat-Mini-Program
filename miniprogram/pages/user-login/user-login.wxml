@@ -1,0 +1,78 @@
+<!-- 用户登录页面 -->
+<view class="page">
+  <!-- 顶部背景 -->
+  <view class="page-top">
+    <view class="header-bg"></view>
+    <view class="back-btn" bindtap="goBack">
+      <image src="/images/arrow-right.png" mode="aspectFit" style="transform: rotate(180deg);"></image>
+    </view>
+  </view>
+
+  <!-- 登录表单区域 -->
+  <view class="login-container">
+    <view class="login-header">
+      <image class="login-logo" src="/images/logo.png" mode="aspectFit"></image>
+      <text class="login-title">退役士兵考研信息平台</text>
+      <text class="login-subtitle">用户登录</text>
+    </view>
+
+    <view class="form-item">
+      <view class="form-icon">
+        <image src="/images/icons/phone.png" mode="aspectFit"></image>
+      </view>
+      <input class="form-input {{phoneError ? 'input-error' : ''}}" type="number" placeholder="请输入手机号" bindinput="onPhoneInput" value="{{phone}}" />
+      <text wx:if="{{phoneError}}" class="error-tip">{{phoneErrorMsg}}</text>
+    </view>
+
+    <view class="form-item">
+      <view class="form-icon">
+        <image src="/images/icons/password.png" mode="aspectFit"></image>
+      </view>
+      <input class="form-input {{passwordError ? 'input-error' : ''}}" password="{{!showPassword}}" placeholder="请输入密码" bindinput="onPasswordInput" value="{{password}}" />
+      <view class="password-toggle" bindtap="togglePasswordVisibility">
+        <image src="{{showPassword ? '/images/icons/eye-open.png' : '/images/icons/eye-close.png'}}" mode="aspectFit"></image>
+      </view>
+      <text wx:if="{{passwordError}}" class="error-tip">{{passwordErrorMsg}}</text>
+    </view>
+
+    <view class="form-options">
+      <view class="remember-box" bindtap="toggleRememberPwd">
+        <view class="checkbox {{rememberPwd ? 'checked' : ''}}"></view>
+        <text>记住密码</text>
+      </view>
+      <view class="forget-password" bindtap="handleForgetPwd">
+        <text>忘记密码?</text>
+      </view>
+    </view>
+
+    <button class="btn btn-login" bindtap="handleLogin">登录</button>
+    
+    <view class="other-login">
+      <view class="divider">
+        <view class="line"></view>
+        <text>其他方式登录</text>
+        <view class="line"></view>
+      </view>
+      <view class="wechat-login" bindtap="wechatLogin">
+        <image src="/images/icons/wechat.png" mode="aspectFit"></image>
+        <text>微信登录</text>
+      </view>
+    </view>
+
+    <view class="register-tip">
+      <text>还没有账号？</text>
+      <text class="register-link" bindtap="navigateToRegister">立即注册</text>
+    </view>
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="footer">
+    <text>Copyright © 2023 退役士兵考研信息平台 All Rights Reserved</text>
+  </view>
+
+  <!-- 底部链接区域 -->
+  <view class="footer-links">
+    <view class="footer-link" bindtap="handleForgetPwd">忘记密码</view>
+    <view class="footer-link" bindtap="navigateToRegister">注册新账号</view>
+  </view>
+</view> 

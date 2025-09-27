@@ -1,0 +1,41 @@
+<!--pages/policy/policy.wxml-->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <input class="search-input" placeholder="搜索政策" bindinput="onSearchInput" value="{{searchKey}}"/>
+    <image class="search-icon" src="/images/search.png" bindtap="handleSearch"/>
+  </view>
+
+  <!-- 政策分类 -->
+  <view class="category-list">
+    <view class="category-item {{currentCategory === 'all' ? 'active' : ''}}" 
+          bindtap="switchCategory" data-category="all">全部</view>
+    <view class="category-item {{currentCategory === 'national' ? 'active' : ''}}" 
+          bindtap="switchCategory" data-category="national">国家政策</view>
+    <view class="category-item {{currentCategory === 'local' ? 'active' : ''}}" 
+          bindtap="switchCategory" data-category="local">地方政策</view>
+    <view class="category-item {{currentCategory === 'school' ? 'active' : ''}}" 
+          bindtap="switchCategory" data-category="school">院校政策</view>
+  </view>
+
+  <!-- 政策列表 -->
+  <view class="policy-list">
+    <view class="policy-item" wx:for="{{policies}}" wx:key="id" bindtap="viewPolicy" data-id="{{item.id}}">
+      <view class="policy-title">{{item.title}}</view>
+      <view class="policy-info">
+        <text class="policy-date">{{item.date}}</text>
+        <text class="policy-category">{{item.category}}</text>
+      </view>
+      <view class="policy-summary">{{item.summary}}</view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore}}">
+    <text wx:if="{{isLoading}}">加载中...</text>
+    <text wx:else bindtap="loadMore">加载更多</text>
+  </view>
+  <view class="no-more" wx:else>
+    <text>没有更多了</text>
+  </view>
+</view>

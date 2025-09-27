@@ -1,0 +1,7 @@
+/* components/auth-check/auth-check.wxss */
+.auth-check {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+} 

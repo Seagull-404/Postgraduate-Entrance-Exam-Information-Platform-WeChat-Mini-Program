@@ -1,0 +1,181 @@
+/* pages/login/login.wxss */
+/* 页面基础样式 */
+page {
+  --primary-color: #3366ff;
+  --admin-color: #ff6633;
+  --text-color: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --bg-color: #f5f7fa;
+  --bg-card: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  
+  background-color: var(--bg-color);
+  font-size: 28rpx;
+  color: var(--text-color);
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+/* 整体布局 */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 波浪动画 */
+.wave-container {
+  position: absolute;
+  top: -100rpx;
+  left: 0;
+  width: 100%;
+  height: 450rpx;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--primary-color), #668cff);
+  border-radius: 0 0 50% 50%;
+  transform: translateX(-25%);
+}
+
+/* 主要内容 */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  margin-top: 100rpx;
+}
+
+/* Logo区域 */
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+  text-align: center;
+}
+
+.logo {
+  width: 180rpx;
+  height: 180rpx;
+  margin-bottom: 30rpx;
+  border-radius: 24rpx;
+  background-color: #fff;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.1);
+}
+
+.app-name {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.app-slogan {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1rpx 5rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 登录选项 */
+.login-options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40rpx;
+  margin-bottom: 60rpx;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+
+.option-card:active {
+  transform: scale(0.98);
+}
+
+.option-icon-wrapper {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e0e8ff, #c0d3ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+}
+
+.option-icon-wrapper.admin {
+  background: linear-gradient(135deg, #ffece6, #ffccbd);
+}
+
+.option-icon {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.option-content {
+  flex: 1;
+}
+
+.option-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.option-desc {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.user-login {
+  border-left: 8rpx solid var(--primary-color);
+}
+
+.admin-login {
+  border-left: 8rpx solid var(--admin-color);
+}
+
+/* 游客访问 */
+.guest-access {
+  color: var(--text-secondary);
+  font-size: 28rpx;
+  padding: 20rpx 40rpx;
+  border-radius: 40rpx;
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.05);
+}
+
+.guest-access:active {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* 底部版权 */
+.footer {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 24rpx;
+  color: var(--text-light);
+}

@@ -1,0 +1,6 @@
+<view wx:if="{{isReady}}" class="loading-container {{mask ? 'with-mask' : ''}}">
+  <view class="loading-wrapper">
+    <image class="loading-icon" src="/images/icons/loading.png"></image>
+    <text class="loading-text">{{text}}</text>
+  </view>
+</view> 
